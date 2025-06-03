@@ -12,7 +12,7 @@ int Construct(vector<int> &tree, vector<int> &arr, int ss, int se, int si)
     //^ If the segment has only one element (leaf node)
     if (ss == se)
     {
-        tree[si] = arr[ss]; //^ Store the value in the tree
+        tree[si] = arr[ss]; //^ Store the value in the tree 
         return arr[ss];
     }
 
