@@ -35,23 +35,23 @@ int LongestIncreasingSubsequence(vector<int> arr)
 //! Binary Search Based Solution
 
 //^ Function to find the index of the smallest element in `tail` which is greater than or equal to `x`
-int CielIdx(vector<int> tail, int l, int r, int x)
-{
-    while (r > l)  //^ Perform binary search
+    int CielIdx(vector<int> tail, int l, int r, int x)
     {
-        int mid = l + (r - l) / 2;  //^ Calculate the middle index
+        while (r > l)  //^ Perform binary search
+        {
+            int mid = l + (r - l) / 2;  //^ Calculate the middle index
 
-        if (tail[mid] >= x)  //^ If `mid` element is greater than or equal to `x`, move `r` to `mid`
-        {
-            r = mid;
+            if (tail[mid] >= x)  //^ If `mid` element is greater than or equal to `x`, move `r` to `mid`
+            {
+                r = mid;
+            }
+            else
+            {
+                l = mid + 1;  //^ If `mid` element is less than `x`, move `l` to `mid + 1`
+            }
         }
-        else
-        {
-            l = mid + 1;  //^ If `mid` element is less than `x`, move `l` to `mid + 1`
-        }
+        return r;  //^ Return the position where `x` should be placed
     }
-    return r;  //^ Return the position where `x` should be placed
-}
 
 //^ Function to find the length of the Longest Increasing Subsequence (LIS) using Binary Search
 int LISBinary(vector<int> arr)
