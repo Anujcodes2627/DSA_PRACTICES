@@ -44,9 +44,8 @@ using namespace std;
 // {
 //     int n = s.length();
 //     int FirstIndex[CHAR];
-//     fill(FirstIndex, FirstIndex + CHAR, -1); //& fill() function-->  USED TO INITIALIZE THE VALUES IN ARRAY
-//     int res=INT_MAX;
-//     for(int i=0;i<s.length();i++)
+//     fill(FirstIndex, FirstIndex + CHAR, -1); //& fill() function-->  USED TO INITIALIZE THE
+//     VALUES IN ARRAY int res=INT_MAX; for(int i=0;i<s.length();i++)
 //     {
 //         if(FirstIndex[s[i]]==-1)
 //         {
@@ -56,34 +55,29 @@ using namespace std;
 //             int fidx=FirstIndex[s[i]];
 //             res=min(res,fidx);
 //         }
-        
+
 //     }
 //     return (res==INT_MAX)?-1:res;
 // }
 //! EFFICIENT APPROACH-2 T.C=O(N) A.S=O(CHAR)
 const int CHAR = 256;
-int LeftMostRepaeting(string s){
+int LeftMostRepaeting(string s) {
 
     bool visited[CHAR];
-    fill(visited,visited+CHAR,false);
-    int res=INT_MAX;
+    fill(visited, visited + CHAR, false);
+    int res = INT_MAX;
 
-    for(int i=s.length()-1;i>=0;i--)
-    {
-        if(visited[s[i]]==true)
-        {
-            res=i;
+    for (int i = s.length() - 1; i >= 0; i--) {
+        if (visited[s[i]] == true) {
+            res = i;
 
-        }
-        else{
-            visited[s[i]]=true;
+        } else {
+            visited[s[i]] = true;
         }
     }
-    return (res==INT_MAX)?-1:res;
-
+    return (res == INT_MAX) ? -1 : res;
 }
-int main()
-{
+int main() {
     string s = "aBfvdvbfbBx";
     cout << LeftMostRepaeting(s);
     return 0;

@@ -1,8 +1,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-bool Equillibrium(int arr[], int n)
-{
+bool Equillibrium(int arr[], int n) {
     // if (n == 0)
     //     return false;
 
@@ -27,23 +26,20 @@ bool Equillibrium(int arr[], int n)
     // }
     // return false;
     int sum = 0;
-    for (int i = 0; i < n; i++)
-    {
+    for (int i = 0; i < n; i++) {
         sum += arr[i];
     }
     int l_sum = 0;
-    for (int i=0;i<n;i++)
-    {
-        if(l_sum==sum-arr[i])
-        return true;
+    for (int i = 0; i < n; i++) {
+        if (l_sum == sum - arr[i])
+            return true;
 
-        l_sum+=arr[i];
-        sum-=arr[i];
+        l_sum += arr[i];
+        sum -= arr[i];
     }
     return false;
 }
-int main()
-{
+int main() {
     int arr[] = {4, 2, 2}, n;
 
     n = sizeof(arr) / sizeof(arr[0]);

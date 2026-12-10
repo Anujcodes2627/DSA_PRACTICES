@@ -1,56 +1,44 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-void AddEdge(vector<int> arr[], int a, int b)
-{
+void AddEdge(vector<int> arr[], int a, int b) {
     arr[a].push_back(b);
     arr[b].push_back(a);
 }
 //^RECURRSIVE APPROACH OF DFS
-void DFSRec(vector<int> arr[], int s, vector<bool> &visited)
-{
+void DFSRec(vector<int> arr[], int s, vector<bool>& visited) {
     cout << s << " ";
     visited[s] = true;
-    for (int u : arr[s])
-    {
-        if (!visited[u])
-        {
+    for (int u : arr[s]) {
+        if (!visited[u]) {
             DFSRec(arr, u, visited);
         }
     }
 }
 
-void Dfs(vector<int> arr[], int s, int V)
-{
+void Dfs(vector<int> arr[], int s, int V) {
     vector<bool> visited(V, 0);
     DFSRec(arr, s, visited);
 }
 
 //^ FOR DISCONNECTED GRAPH
-void DfsDis(vector<int> arr[], int s, int V)
-{
+void DfsDis(vector<int> arr[], int s, int V) {
     vector<bool> visited(V, 0);
-    for (int i = 0; i < V; i++)
-    {
-        if (!visited[i])
-        {
+    for (int i = 0; i < V; i++) {
+        if (!visited[i]) {
 
             DFSRec(arr, s, visited);
         }
     }
 }
 
-
-//!Count connected Components uisng DFS 
+//! Count connected Components uisng DFS
 //^and also one update in dfs that it does not prints anything
-int  CountComponents(vector<int> arr[], int s, int V)
-{
-    int count=0;
+int CountComponents(vector<int> arr[], int s, int V) {
+    int count = 0;
     vector<bool> visited(V, 0);
-    for (int i = 0; i < V; i++)
-    {
-        if (!visited[i])
-        {
+    for (int i = 0; i < V; i++) {
+        if (!visited[i]) {
             count++;
 
             DFSRec(arr, s, visited);
@@ -88,8 +76,7 @@ int  CountComponents(vector<int> arr[], int s, int V)
 //     }
 // }
 
-int main()
-{
+int main() {
     int V = 6;
     vector<int> arr[V];
     AddEdge(arr, 0, 1);
@@ -98,8 +85,6 @@ int main()
     AddEdge(arr, 2, 3);
     AddEdge(arr, 4, 1);
     AddEdge(arr, 5, 4);
-   cout<<CountComponents(arr,0,V);
+    cout << CountComponents(arr, 0, V);
     return 0;
 }
-
-

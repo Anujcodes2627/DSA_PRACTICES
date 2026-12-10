@@ -1,13 +1,10 @@
 //~TODO THIS ALGO HELPS TO FIND STRONGLY CONNECTED COMPONENTS IN A DIRECTED GRAPH
 
-
-
-
 #include <bits/stdc++.h>
 using namespace std;
 
 //^ Function to perform DFS and store vertices in a stack based on finish time
-void DFS1(vector<int> adj[], int u, stack<int> &st, vector<bool> &visited) {
+void DFS1(vector<int> adj[], int u, stack<int>& st, vector<bool>& visited) {
     visited[u] = true; //^ Mark the current node as visited
     for (int v : adj[u]) {
         if (!visited[v]) {
@@ -18,7 +15,7 @@ void DFS1(vector<int> adj[], int u, stack<int> &st, vector<bool> &visited) {
 }
 
 //^ Function to perform DFS for the transposed graph and find SCCs
-void DFS2(vector<int> transposed[], int u, vector<bool> &visited) {
+void DFS2(vector<int> transposed[], int u, vector<bool>& visited) {
     visited[u] = true; //^ Mark the node as visited
     cout << u << " ";  //^ Print the node as part of SCC
     for (int v : transposed[u]) {
@@ -29,13 +26,11 @@ void DFS2(vector<int> transposed[], int u, vector<bool> &visited) {
 }
 
 //^ Function to add a directed edge in the graph
-void addEdge(vector<int> adj[], int u, int v) {
-    adj[u].push_back(v);
-}
+void addEdge(vector<int> adj[], int u, int v) { adj[u].push_back(v); }
 
 //^ Function to find all Strongly Connected Components (SCCs) using Kosaraju's Algorithm
 void Kosaraju(vector<int> adj[], int V) {
-    stack<int> st;          //^ Stack to store the vertices based on finish time
+    stack<int> st; //^ Stack to store the vertices based on finish time
     vector<bool> visited(V, false);
 
     //^ Step 1: Perform DFS and fill the stack based on finishing order

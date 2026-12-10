@@ -1,27 +1,23 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
 
-
-struct Node{
+struct Node {
 
     int key;
-    Node * left;
-    Node * right;
-    Node(int data)
-    {
-        key=data;
-        left=right=nullptr;
+    Node* left;
+    Node* right;
+    Node(int data) {
+        key = data;
+        left = right = nullptr;
     }
-    Node()
-    {
-        key=0;
-        left=right=nullptr;
+    Node() {
+        key = 0;
+        left = right = nullptr;
     }
 };
 
 //* LEFT ROOT RIGHT
-void InorderTraversal(Node *root)
-{
+void InorderTraversal(Node* root) {
     if (root == nullptr)
         return;
 
@@ -31,8 +27,7 @@ void InorderTraversal(Node *root)
 }
 
 //*ROOT LEFT RIGHT
-void PreorderTraversal(Node *root)
-{
+void PreorderTraversal(Node* root) {
     if (root == nullptr)
         return;
 
@@ -41,11 +36,11 @@ void PreorderTraversal(Node *root)
     PreorderTraversal(root->right);
 }
 //* LEFT RIGHT ROOT
-void PostorderTraversal(Node * root)
-{
-    if(root==nullptr)return;
+void PostorderTraversal(Node* root) {
+    if (root == nullptr)
+        return;
 
     PostorderTraversal(root->left);
     PostorderTraversal(root->right);
-    cout<<root->key<<" ";
+    cout << root->key << " ";
 }

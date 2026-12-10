@@ -54,17 +54,15 @@ using namespace std;
 // }
 
 //*RECURSION BASED APPROACH
-int Sum(int arr[], int b, int e)//!UTILITY FUNCTION
+int Sum(int arr[], int b, int e) //! UTILITY FUNCTION
 {
     int sum = 0;
-    for (int i = b; i <= e; i++)
-    {
+    for (int i = b; i <= e; i++) {
         sum += arr[i];
     }
     return sum;
 }
-int MaximumPages(int arr[], int n, int k)
-{
+int MaximumPages(int arr[], int n, int k) {
 
     if (k == 1)
         return Sum(arr, 0, n - 1);
@@ -74,16 +72,14 @@ int MaximumPages(int arr[], int n, int k)
 
     int res = INT_MAX;
 
-    for (int i = 1; i < n; i++)
-    {
+    for (int i = 1; i < n; i++) {
         int temp = Sum(arr, i, n - 1);
         res = min(res, max(MaximumPages(arr, i, k - 1), temp));
     }
     return res;
 }
 
-int main()
-{
+int main() {
     int arr[] = {10, 20, 10, 30};
     int n = sizeof(arr) / sizeof(arr[0]);
     cout << MaximumPages(arr, n, 2);

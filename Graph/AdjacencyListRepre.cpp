@@ -1,25 +1,20 @@
 #include <bits/stdc++.h>
 using namespace std;
-void addEdge(vector<int> adj[], int u, int v)
-{
+void addEdge(vector<int> adj[], int u, int v) {
     adj[u].push_back(v);
     adj[v].push_back(u);
 }
-void PrintAdjacency(vector<int> adj[], int V)
-{
-    for (int i = 0; i < V; i++)
-    {
+void PrintAdjacency(vector<int> adj[], int V) {
+    for (int i = 0; i < V; i++) {
 
         cout << "Adjacency List of " << i << "is ";
-        for (int x : adj[i])
-        {
+        for (int x : adj[i]) {
             cout << x << " ";
         }
         cout << "\n";
     }
 }
-int main()
-{
+int main() {
     int V = 4;
     vector<int> adj[V]; //! THIS IS DIFF FROM 2D VECTORS
     addEdge(adj, 1, 3);

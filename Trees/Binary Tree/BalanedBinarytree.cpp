@@ -3,15 +3,13 @@
 using namespace std;
 
 //^ Naive Recurrsive Approach T.C=O(n^2)
-int Height(Node *root)
-{
+int Height(Node* root) {
     if (root == nullptr)
         return 0;
 
     return max(Height(root->left), Height(root->right)) + 1;
 }
-bool IsBalanced(Node *root)
-{
+bool IsBalanced(Node* root) {
     if (root == nullptr)
         return true;
 
@@ -25,8 +23,7 @@ bool IsBalanced(Node *root)
 }
 //^ Efficient Recurrsive Approach
 
-int isBalanced(Node *root)
-{
+int isBalanced(Node* root) {
 
     if (root == nullptr)
         return 0;
@@ -42,9 +39,8 @@ int isBalanced(Node *root)
     return max(lh, rh) + 1;
 }
 
-int main()
-{
-    Node *root = new Node(20);
+int main() {
+    Node* root = new Node(20);
     root->left = new Node(8);
     root->right = new Node(12);
     root->left->left = new Node(3);

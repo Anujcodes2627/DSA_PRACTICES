@@ -3,37 +3,30 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-class HashTable
-{
-private:
+class HashTable {
+  private:
     int Bucket;
-    list<int> *table;
+    list<int>* table;
 
-public:
-    HashTable(int n)
-    {
+  public:
+    HashTable(int n) {
         Bucket = n;
         table = new list<int>[n];
     }
 
-    void Insert(int key)
-    {
+    void Insert(int key) {
         int i = key % Bucket;
         table[i].push_back(key);
     }
-    void Delete(int key)
-    {
+    void Delete(int key) {
         int i = key % Bucket;
         table[i].remove(key);
     }
-    bool Search(int key)
-    {
+    bool Search(int key) {
         int i = key % Bucket;
 
-        for (auto x : table[i])
-        {
-            if (x == key)
-            {
+        for (auto x : table[i]) {
+            if (x == key) {
                 return true;
             }
         }
@@ -41,24 +34,22 @@ public:
     }
 };
 
-int main()
-{
+int main() {
     int n;
     cout << "Enter No Of Keys" << endl;
     cin >> n;
     HashTable Mytable(n);
     bool flag = true;
-    while (flag == true)
-    {
+    while (flag == true) {
         char k;
-        cout << "Enter I fot insertion \n Enter D for Deletion \n Enter S for search \n Enter X to Exit" << endl;
+        cout << "Enter I fot insertion \n Enter D for Deletion \n Enter S for search \n Enter X to "
+                "Exit"
+             << endl;
         cin >> k;
 
-        switch (k)
-        {
+        switch (k) {
         case 'I':
-        case 'i':
-        {
+        case 'i': {
             int key;
             cout << "Enter key to insert" << endl;
             cin >> key;
@@ -66,8 +57,7 @@ int main()
             break;
         }
         case 'D':
-        case 'd':
-        {
+        case 'd': {
             int key;
             cout << "Enter key to Delete" << endl;
             cin >> key;
@@ -75,25 +65,20 @@ int main()
             break;
         }
         case 'S':
-        case 's':
-        {
+        case 's': {
             int key;
             cout << "Enter key to Searched" << endl;
             cin >> key;
-            if (Mytable.Search(key) == 1)
-            {
+            if (Mytable.Search(key) == 1) {
                 cout << true << endl;
-            }
-            else
-            {
+            } else {
                 cout << false << endl;
             }
             break;
         }
 
         case 'X':
-        case 'x':
-        {
+        case 'x': {
             flag = false;
 
             break;

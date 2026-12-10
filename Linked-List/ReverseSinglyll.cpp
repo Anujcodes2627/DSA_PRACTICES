@@ -2,16 +2,14 @@
 #include "SingleBasefile.cpp"
 using namespace std;
 //^ITERATIVE REVERSAL OF LL
-Node *ItReversal(Node *head)
-{
+Node* ItReversal(Node* head) {
     if (head == nullptr || head->next == nullptr)
         return head;
 
-    Node *pre = nullptr;
-    Node *next = nullptr;
-    Node *curr = head;
-    while (curr != nullptr)
-    {
+    Node* pre = nullptr;
+    Node* next = nullptr;
+    Node* curr = head;
+    while (curr != nullptr) {
         next = curr->next;
         curr->next = pre;
         pre = curr;

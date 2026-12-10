@@ -52,7 +52,8 @@ int main() {
     vector<int> dims = {10, 20, 30, 40, 30};
 
     //^ Using recursive approach (not recommended for large input due to exponential time)
-    cout << "Minimum multiplication cost (Recursive): " << ChainMulti(dims, 0, dims.size() - 1) << endl;
+    cout << "Minimum multiplication cost (Recursive): " << ChainMulti(dims, 0, dims.size() - 1)
+         << endl;
 
     //^ Using DP approach (efficient for larger input)
     cout << "Minimum multiplication cost (DP): " << DpChainMUl(dims) << endl;

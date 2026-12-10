@@ -46,32 +46,27 @@ using namespace std;
 //     }
 //     return -1;
 // }
-int MAjorityEle(int arr[], int n)
-{
+int MAjorityEle(int arr[], int n) {
     //*first phse of Moores voting to find cadidtae
 
     int res = 0, count = 1;
 
-    for (int i = 0; i < n; i++)
-    {
+    for (int i = 0; i < n; i++) {
         if (arr[res] == arr[i])
             count++;
 
-        else
-        {
+        else {
             count--;
         }
 
-        if (count == 0)
-        {
+        if (count == 0) {
             res = i;
             count = 1;
         }
     }
-//*second step to find if cadidate is majority or not
+    //*second step to find if cadidate is majority or not
     count = 0;
-    for (int i = 0; i < n; i++)
-    {
+    for (int i = 0; i < n; i++) {
         if (arr[res] == arr[i])
             count++;
 
@@ -80,8 +75,7 @@ int MAjorityEle(int arr[], int n)
     }
 }
 
-int main()
-{
+int main() {
     int arr[] = {3, 7, 4, 7, 7, 7};
     int n = sizeof(arr) / sizeof(arr[0]);
     cout << MAjorityEle(arr, n);

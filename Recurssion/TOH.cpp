@@ -1,25 +1,19 @@
-#include<iostream>
-#include<string.h>
+#include <iostream>
+#include <string.h>
 using namespace std;
 
-void toh(int n,char a,char b,char c)
-{
-    if(n==1)
-    {
-        cout<<"move"<<n<<"from"<<a<<"to"<<c<<endl;
-        return ;
+void toh(int n, char a, char b, char c) {
+    if (n == 1) {
+        cout << "move" << n << "from" << a << "to" << c << endl;
+        return;
     }
-    toh(n-1,a,c,b);
-    cout<<"move"<<n<<"from"<<a<<"to"<<c<<endl;
-    toh(n-1,b,a,c);
+    toh(n - 1, a, c, b);
+    cout << "move" << n << "from" << a << "to" << c << endl;
+    toh(n - 1, b, a, c);
 }
-int main()
-{
-     
-   
-    toh(3,'a','b','c');
+int main() {
 
-   
+    toh(3, 'a', 'b', 'c');
 
-return 0;
+    return 0;
 }

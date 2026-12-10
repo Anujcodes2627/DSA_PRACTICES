@@ -1,7 +1,7 @@
-#include<iostream>
-#include<string.h>
+#include <iostream>
+#include <string.h>
 using namespace std;
-//!T.C=O(n^2);
+//! T.C=O(n^2);
 // bool isSorted(int arr[],int n)
 // {
 
@@ -17,7 +17,7 @@ using namespace std;
 //     return true;
 
 // }
-//!T.C=O(n)
+//! T.C=O(n)
 // bool isSorted(int arr[],int n)
 // {
 //     for(int i=1;i<n;i++)
@@ -35,31 +35,21 @@ using namespace std;
 
 //?WHY THIS IS WRONG:::
 
-bool isSorted(int arr[],int n)
-{
-    for(int i=0;i<n;i++)
-    {
-        if(arr[i+1]<arr[i])
-        {
+bool isSorted(int arr[], int n) {
+    for (int i = 0; i < n; i++) {
+        if (arr[i + 1] < arr[i]) {
             return false;
-
         }
     }
 
     return true;
-
 }
-int main()
-{
+int main() {
 
-    int arr[]={1,2,5,8,17};
-    int n=sizeof(arr)/sizeof(arr[0]);
+    int arr[] = {1, 2, 5, 8, 17};
+    int n = sizeof(arr) / sizeof(arr[0]);
 
-    cout<<isSorted(arr,n)<<n;
+    cout << isSorted(arr, n) << n;
 
-    
-
-
-
-return 0;
+    return 0;
 }

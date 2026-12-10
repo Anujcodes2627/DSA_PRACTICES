@@ -1,26 +1,21 @@
-#include<iostream>
-#include<string.h>
-#include<math.h>
+#include <iostream>
+#include <string.h>
+#include <math.h>
 using namespace std;
 
-void sunset(string s,string curr="",int i=0) 
-{
+void sunset(string s, string curr = "", int i = 0) {
 
-    if(i==s.length())
-    {
-        cout<<s<<"\n";
-        return ;
+    if (i == s.length()) {
+        cout << s << "\n";
+        return;
     }
 
-    sunset(s,curr,i+1);
-    
-    sunset(s,curr+s[i],i+1);
+    sunset(s, curr, i + 1);
 
-
+    sunset(s, curr + s[i], i + 1);
 }
-int main()
-{
-    string s="abc";
+int main() {
+    string s = "abc";
     sunset(s);
-return 0;
+    return 0;
 }

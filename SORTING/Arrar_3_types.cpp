@@ -1,11 +1,10 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
 
-void SortArr(vector<int> & arr)
-{
-    int n=arr.size();
+void SortArr(vector<int>& arr) {
+    int n = arr.size();
 
-    //!ARRAY OF 0's and 1's and 2's
+    //! ARRAY OF 0's and 1's and 2's
     // int i=0,k=0,h=n-1;
 
     // while(k<n && k<=h)
@@ -20,14 +19,14 @@ void SortArr(vector<int> & arr)
     //     {
     //         swap(arr[h],arr[k]);
     //         h--;
-           
+
     //     }
     //     else{
 
     //     k++;
     //     }
     // }
-    //!THREE WAY PARTITION AROUD PIVOT
+    //! THREE WAY PARTITION AROUD PIVOT
 
     // int i=0,j=n-1,m=0, pivot=2;
 
@@ -47,9 +46,9 @@ void SortArr(vector<int> & arr)
     //     }
     // }
 
-    //!PARTION BETWEN RANGE
-     int start = 0, end = n - 1,lowVal=5,highVal=10;
- 
+    //! PARTION BETWEN RANGE
+    int start = 0, end = n - 1, lowVal = 5, highVal = 10;
+
     // Traverse elements from left
     for (int i = 0; i <= end;) {
         // If current element is smaller than
@@ -61,38 +60,31 @@ void SortArr(vector<int> & arr)
             if (i == start) {
                 start++;
                 i++;
-            }
-            else
+            } else
                 swap(arr[i++], arr[start++]);
         }
- 
+
         // If current element is greater than
         // range, put it on next available greater
         // position.
         else if (arr[i] > highVal)
             swap(arr[i], arr[end--]);
- 
+
         else
             i++;
     }
-
- 
-   
 }
-int main()
-{
- 
-    vector<int>arr={10,5,6,3,20,9,40};
-     for(int n:arr)
-    {
-        cout<<n<<" ";
+int main() {
+
+    vector<int> arr = {10, 5, 6, 3, 20, 9, 40};
+    for (int n : arr) {
+        cout << n << " ";
     }
-    cout<<endl;
+    cout << endl;
     SortArr(arr);
 
-    for(int n:arr)
-    {
-        cout<<n<<" ";
+    for (int n : arr) {
+        cout << n << " ";
     }
     return 0;
 }

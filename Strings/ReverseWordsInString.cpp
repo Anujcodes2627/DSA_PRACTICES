@@ -13,7 +13,7 @@ using namespace std;
 //     return s;
 // }
 
-//!SOLUTION THAAT IS NOT INPLACE BUT EFFICIENT 
+//! SOLUTION THAAT IS NOT INPLACE BUT EFFICIENT
 // string ReverseWords(string s)
 // {
 
@@ -65,37 +65,31 @@ using namespace std;
 
 //     return ans;
 // }
-string rev(string &s,int i,int j)
-{
-   
+string rev(string& s, int i, int j) {
 
-    while (i < j)
-    {
+    while (i < j) {
         swap(s[i], s[j]);
         i++, j--;
     }
 
     return s;
 }
-string ReverseWords(string s){
-    int n=s.length();
-  int start=0;
-  for(int end=0;end<s.length();end++)
-  {
-    if(s[end]==' ')
-    {
-        rev(s,start,end-1);
-        start=end+1;
+string ReverseWords(string s) {
+    int n = s.length();
+    int start = 0;
+    for (int end = 0; end < s.length(); end++) {
+        if (s[end] == ' ') {
+            rev(s, start, end - 1);
+            start = end + 1;
+        }
     }
-  }  
-  rev(s,start,n-1);
+    rev(s, start, n - 1);
 
-  rev(s,0,n-1);
+    rev(s, 0, n - 1);
 
-  return s;
+    return s;
 }
-int main()
-{
+int main() {
     string s = "Hello World";
     cout << ReverseWords(s);
     return 0;

@@ -1,8 +1,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-int Intersection(vector<int> a, vector<int> b)
-{
+int Intersection(vector<int> a, vector<int> b) {
     //^Using two hash-set
     // unordered_set<int> s(a.begin(), a.end());
     // unordered_set<int> s2(b.begin(), b.end());
@@ -21,11 +20,9 @@ int Intersection(vector<int> a, vector<int> b)
     unordered_set<int> s(a.begin(), a.end());
     int ans = 0;
 
-    for (int i = 0; i < b.size(); i++)
-    {
+    for (int i = 0; i < b.size(); i++) {
         auto it = s.find(b[i]);
-        if (it != s.end())
-        {
+        if (it != s.end()) {
             ans++;
             s.erase(b[i]);
         }
@@ -33,8 +30,7 @@ int Intersection(vector<int> a, vector<int> b)
 
     return ans;
 }
-int main()
-{
+int main() {
     vector<int> a = {12, 2, 30, 1, 23};
     vector<int> b = {1, 20, 30, 2, 23};
     cout << "No. Of Interction in given arrays are=" << " " << Intersection(a, b);

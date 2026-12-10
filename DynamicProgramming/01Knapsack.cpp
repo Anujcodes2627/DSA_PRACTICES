@@ -2,8 +2,7 @@
 using namespace std;
 
 //^ Recursive solution to 0/1 Knapsack problem
-int _01Knapsack(vector<int> V, vector<int> w, int W, int n)
-{
+int _01Knapsack(vector<int> V, vector<int> w, int W, int n) {
     //^ Base Case: No items left or capacity is 0
     if (n == 0 || W == 0)
         return 0;
@@ -12,8 +11,7 @@ int _01Knapsack(vector<int> V, vector<int> w, int W, int n)
     if (w[n - 1] > W)
         return _01Knapsack(V, w, W, n - 1); // Fix: missing function name earlier
 
-    else
-    {
+    else {
         //^ Case 1: Do not include the current item
         int notInclude = _01Knapsack(V, w, W, n - 1);
 
@@ -25,8 +23,7 @@ int _01Knapsack(vector<int> V, vector<int> w, int W, int n)
     }
 }
 
-int _01KnapsackMemo(vector<int> &V, vector<int> &w, int W, int n, vector<vector<int>> &dp)
-{
+int _01KnapsackMemo(vector<int>& V, vector<int>& w, int W, int n, vector<vector<int>>& dp) {
     //^ Base case
     if (n == 0 || W == 0)
         return 0;
@@ -39,8 +36,7 @@ int _01KnapsackMemo(vector<int> &V, vector<int> &w, int W, int n, vector<vector<
     if (w[n - 1] > W)
         dp[n][W] = _01KnapsackMemo(V, w, W, n - 1, dp);
 
-    else
-    {
+    else {
         //^ Option 1: Exclude item
         int notInclude = _01KnapsackMemo(V, w, W, n - 1, dp);
 
@@ -55,8 +51,7 @@ int _01KnapsackMemo(vector<int> &V, vector<int> &w, int W, int n, vector<vector<
 
 //! Dp bottom up approach
 //^ Bottom-Up Tabulation approach for 0/1 Knapsack problem
-int _01KnapsackTabulation(vector<int> &V, vector<int> &w, int W, int n)
-{
+int _01KnapsackTabulation(vector<int>& V, vector<int>& w, int W, int n) {
     //^Create a DP table of size (n+1) x (W+1)
     vector<vector<int>> dp(n + 1, vector<int>(W + 1));
 
@@ -73,13 +68,10 @@ int _01KnapsackTabulation(vector<int> &V, vector<int> &w, int W, int n)
     {
         for (int j = 1; j <= W; j++) //^ Iterate over weights from 1 to W
         {
-            if (w[i - 1] > j)
-            {
+            if (w[i - 1] > j) {
                 //^ Current item's weight is more than capacity j, so can't include it
                 dp[i][j] = dp[i - 1][j];
-            }
-            else
-            {
+            } else {
                 //^ Option 1: Exclude current item → dp[i - 1][j]
                 //^ Option 2: Include current item → V[i-1] + dp[i-1][j - w[i-1]]
                 dp[i][j] = max(dp[i - 1][j], V[i - 1] + dp[i - 1][j - w[i - 1]]);
@@ -91,15 +83,14 @@ int _01KnapsackTabulation(vector<int> &V, vector<int> &w, int W, int n)
     return dp[n][W];
 }
 
-int main()
-{
+int main() {
     vector<int> V = {10, 40, 30, 50};
     vector<int> w = {5, 4, 6, 3};
     int W = 10;
     int n = V.size();
     vector<vector<int>> dp(n + 1, vector<int>(W + 1, -1));
-    cout << _01Knapsack(V, w, W, V.size())<<endl;
-    cout << _01KnapsackMemo(V, w, W, V.size(), dp)<<endl;
+    cout << _01Knapsack(V, w, W, V.size()) << endl;
+    cout << _01KnapsackMemo(V, w, W, V.size(), dp) << endl;
     cout << _01KnapsackTabulation(V, w, W, V.size());
 
     return 0;

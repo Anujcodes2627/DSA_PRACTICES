@@ -27,7 +27,7 @@ using namespace std;
 //         cout << cnt << " ";
 //     }
 // }
-//!HASING BASED SOLUTION WITH SET
+//! HASING BASED SOLUTION WITH SET
 // void CountDistinct(vector<int>arr,int k)
 // {
 //     int n=arr.size();
@@ -39,14 +39,12 @@ using namespace std;
 //     }
 
 // }
-//!HASHING BASED SOLUTION USING MAP
-void CountDistinct(vector<int> arr, int k)
-{
+//! HASHING BASED SOLUTION USING MAP
+void CountDistinct(vector<int> arr, int k) {
 
-     int n = arr.size();
+    int n = arr.size();
     if (n < k) {
         cout << "Window size is larger than the array size." << std::endl;
-       
     }
 
     unordered_map<int, int> mp;
@@ -71,11 +69,10 @@ void CountDistinct(vector<int> arr, int k)
         mp[arr[i]]++;
 
         // Output the size of the map for the current window
-         cout << mp.size() << " ";
+        cout << mp.size() << " ";
     }
 }
-int main()
-{
+int main() {
     vector<int> arr = {10, 20, 20, 10, 30, 40, 10};
     CountDistinct(arr, 4);
     return 0;

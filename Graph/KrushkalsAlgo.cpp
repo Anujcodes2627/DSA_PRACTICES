@@ -9,9 +9,8 @@ class DSU {
     int* parent;
     int* rank;
 
-public:
-    DSU(int n)
-    {
+  public:
+    DSU(int n) {
         parent = new int[n];
         rank = new int[n];
 
@@ -22,8 +21,7 @@ public:
     }
 
     // Find function
-    int find(int i)
-    {
+    int find(int i) {
         if (parent[i] == -1)
             return i;
 
@@ -31,19 +29,16 @@ public:
     }
 
     // Union function
-    void unite(int x, int y)
-    {
+    void unite(int x, int y) {
         int s1 = find(x);
         int s2 = find(y);
 
         if (s1 != s2) {
             if (rank[s1] < rank[s2]) {
                 parent[s1] = s2;
-            }
-            else if (rank[s1] > rank[s2]) {
+            } else if (rank[s1] > rank[s2]) {
                 parent[s2] = s1;
-            }
-            else {
+            } else {
                 parent[s2] = s1;
                 rank[s1] += 1;
             }
@@ -52,27 +47,23 @@ public:
 };
 
 class Graph {
-    vector<vector<int> > edgelist;
+    vector<vector<int>> edgelist;
     int V;
 
-public:
+  public:
     Graph(int V) { this->V = V; }
 
     // Function to add edge in a graph
-    void addEdge(int x, int y, int w)
-    {
-        edgelist.push_back({ w, x, y });
-    }
+    void addEdge(int x, int y, int w) { edgelist.push_back({w, x, y}); }
 
-    void kruskals_mst()
-    {
+    void kruskals_mst() {
         // Sort all edges
         sort(edgelist.begin(), edgelist.end());
 
         // Initialize the DSU
         DSU s(V);
         int ans = 0;
-          int count = 0;  // To keep track of the number of edges in MST
+        int count = 0; // To keep track of the number of edges in MST
         cout << "Following are the edges in the "
                 "constructed MST"
              << endl;
@@ -86,9 +77,8 @@ public:
             if (s.find(x) != s.find(y)) {
                 s.unite(x, y);
                 ans += w;
-                cout << x << " -- " << y << " == " << w
-                     << endl;
-                count++;  // Increase the count of edges added to MST
+                cout << x << " -- " << y << " == " << w << endl;
+                count++; // Increase the count of edges added to MST
             }
             if (count == V - 1) {
                 break;
@@ -99,8 +89,7 @@ public:
 };
 
 // Driver code
-int main()
-{
+int main() {
     Graph g(4);
     g.addEdge(0, 1, 10);
     g.addEdge(1, 3, 15);

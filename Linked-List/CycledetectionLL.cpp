@@ -39,14 +39,12 @@ using namespace std;
 //     return false;
 // }
 //^USING FLOYD'S CYCLE DETECTION ALGORITHM
-bool Cycle(Node *head)
-{
+bool Cycle(Node* head) {
     if (head == nullptr)
         return false;
 
     Node *slow = head, *fast = head;
-    while (fast != nullptr && fast->next != nullptr)
-    {
+    while (fast != nullptr && fast->next != nullptr) {
         slow = slow->next;
         fast = fast->next->next;
         if (slow == fast)

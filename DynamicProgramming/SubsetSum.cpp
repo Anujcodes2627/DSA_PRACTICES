@@ -3,8 +3,7 @@ using namespace std;
 
 //! ------------------- Recursive Approach -------------------
 //^ Count the number of subsets whose sum equals 'sum' using recursion
-int Count(vector<int> arr, int n, int sum)
-{
+int Count(vector<int> arr, int n, int sum) {
     //^ Base Case: If no elements left
     if (n == 0)
         return (sum == 0) ? 1 : 0;
@@ -17,8 +16,7 @@ int Count(vector<int> arr, int n, int sum)
 
 //! ------------------- Dynamic Programming Approach -------------------
 //^ Use tabulation (bottom-up DP) to count subsets with given sum
-int Subset(vector<int> arr, int sum)
-{
+int Subset(vector<int> arr, int sum) {
     int n = arr.size();
 
     //^ Create a 2D DP table where dp[i][j] means:
@@ -34,17 +32,12 @@ int Subset(vector<int> arr, int sum)
         dp[0][j] = 0;
 
     //^ Fill the table iteratively
-    for (int i = 1; i <= n; i++)
-    {
-        for (int j = 0; j <= sum; j++)
-        {
-            if (j < arr[i - 1])
-            {
+    for (int i = 1; i <= n; i++) {
+        for (int j = 0; j <= sum; j++) {
+            if (j < arr[i - 1]) {
                 //^ Current element is greater than sum -> can't pick it
                 dp[i][j] = dp[i - 1][j];
-            }
-            else
-            {
+            } else {
                 //^ Total ways = exclude current + include current
                 dp[i][j] = dp[i - 1][j] + dp[i - 1][j - arr[i - 1]];
             }
@@ -55,9 +48,7 @@ int Subset(vector<int> arr, int sum)
     return dp[n][sum];
 }
 
-
-int main()
-{
+int main() {
     vector<int> arr = {10, 5, 2, 3, 6};
 
     //^ Count using Recursive method

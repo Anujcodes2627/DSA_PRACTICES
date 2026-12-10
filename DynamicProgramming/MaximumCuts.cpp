@@ -1,8 +1,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 //! Recurssion Based Solution
-int MaxiCut(int n, int a, int b, int c)
-{
+int MaxiCut(int n, int a, int b, int c) {
     //^ Base case: If the length of the rod becomes 0, return 0 (successful split)
     if (n == 0)
         return 0;
@@ -35,8 +34,7 @@ int MaxiCut(int n, int a, int b, int c)
 
 //! Dp based solution
 
-int MaxCuts(int n, int a, int b, int c)
-{
+int MaxCuts(int n, int a, int b, int c) {
     //^ Create a DP (Dynamic Programming) array to store the maximum cuts for each length
     vector<int> dp(n + 1);
 
@@ -44,8 +42,7 @@ int MaxCuts(int n, int a, int b, int c)
     dp[0] = 0;
 
     //^ Iterate through all lengths from 1 to n
-    for (int i = 1; i <= n; i++)
-    {
+    for (int i = 1; i <= n; i++) {
         //^ Initialize dp[i] to -1, meaning it's not possible to cut at this length initially
         dp[i] = -1;
 
@@ -69,13 +66,12 @@ int MaxCuts(int n, int a, int b, int c)
     //^ Return the maximum number of cuts possible for length 'n'
     return dp[n];
 }
-int main()
-{
+int main() {
     int n = 5, a = 1, b = 2, c = 3;
     int result = MaxiCut(n, a, b, c);
 
     cout << result;
-    cout<<MaxCuts(n,a,b,c);
+    cout << MaxCuts(n, a, b, c);
 
     return 0;
 }

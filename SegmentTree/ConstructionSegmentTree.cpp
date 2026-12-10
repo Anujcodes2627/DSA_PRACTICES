@@ -7,12 +7,10 @@ using namespace std;
 //^ ss: segment start index
 //^ se: segment end index
 //^ si: index of current node in segment tree
-int Construct(vector<int> &tree, vector<int> &arr, int ss, int se, int si)
-{
+int Construct(vector<int>& tree, vector<int>& arr, int ss, int se, int si) {
     //^ If the segment has only one element (leaf node)
-    if (ss == se)
-    {
-        tree[si] = arr[ss]; //^ Store the value in the tree 
+    if (ss == se) {
+        tree[si] = arr[ss]; //^ Store the value in the tree
         return arr[ss];
     }
 
@@ -21,8 +19,8 @@ int Construct(vector<int> &tree, vector<int> &arr, int ss, int se, int si)
 
     //^ Recursively build left and right subtrees
     //^ Store the sum of both children in the current node
-    tree[si] = Construct(tree, arr, ss, mid, 2 * si + 1) +
-               Construct(tree, arr, mid + 1, se, 2 * si + 2);
+    tree[si] =
+        Construct(tree, arr, ss, mid, 2 * si + 1) + Construct(tree, arr, mid + 1, se, 2 * si + 2);
 
     return tree[si]; //^ Return the sum stored at this node
 }
@@ -32,8 +30,7 @@ int Construct(vector<int> &tree, vector<int> &arr, int ss, int se, int si)
 //^ qs, qe: query range (start and end)
 //^ ss, se: current segment range
 //^ si: index of current node in the tree
-int GetSum(vector<int> &tree, int qs, int qe, int ss, int se, int si)
-{
+int GetSum(vector<int>& tree, int qs, int qe, int ss, int se, int si) {
     //^ Case 1: No overlap
     if (qs > se || qe < ss)
         return 0;
@@ -55,8 +52,7 @@ int GetSum(vector<int> &tree, int qs, int qe, int ss, int se, int si)
 //^ i: index to be updated
 //^ si: current index in segment tree
 //^ diff: difference between new and old value
-void Update(vector<int> &tree, int ss, int se, int i, int si, int diff)
-{
+void Update(vector<int>& tree, int ss, int se, int i, int si, int diff) {
     //^ If the index to update is outside the current segment, return
     if (i < ss || i > se)
         return;
@@ -65,16 +61,14 @@ void Update(vector<int> &tree, int ss, int se, int i, int si, int diff)
     tree[si] += diff;
 
     //^ If not a leaf node, update left and right children
-    if (se > ss)
-    {
+    if (se > ss) {
         int mid = (ss + se) / 2;
         Update(tree, ss, mid, i, 2 * si + 1, diff);     //^ Left child
         Update(tree, mid + 1, se, i, 2 * si + 2, diff); //^ Right child
     }
 }
 
-int main()
-{
+int main() {
     //^ Input array
     vector<int> arr = {10, 20, 30, 40};
     int n = arr.size();

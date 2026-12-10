@@ -6,26 +6,18 @@ class Deque
 {
     int size;
     int cap;
-    int *arr;
+    int* arr;
 
-public:
-    Deque(int c)
-    {
+  public:
+    Deque(int c) {
         size = 0;
         cap = c;
         arr = new int[c];
     }
 
-    bool isFull()
-    {
-        return (size == cap);
-    }
-    bool isEmpty()
-    {
-        return (size == 0);
-    }
-    void insertRear(int x)
-    {
+    bool isFull() { return (size == cap); }
+    bool isEmpty() { return (size == 0); }
+    void insertRear(int x) {
         if (isFull())
             return;
 
@@ -33,8 +25,7 @@ public:
         size++;
     }
 
-    int deleteRear()
-    {
+    int deleteRear() {
         if (isEmpty())
             return -1;
 
@@ -43,40 +34,34 @@ public:
         size--;
         return temp;
     }
-    int getRear()
-    {
+    int getRear() {
         if (isEmpty())
             return -1;
 
         return arr[size];
     }
-    void insertFront(int x)
-    {
+    void insertFront(int x) {
         if (isFull())
             return;
 
-        for (int i = size - 1; i > 0; i--)
-        {
+        for (int i = size - 1; i > 0; i--) {
             arr[i + 1] = arr[i];
         }
         arr[0] = x;
         size++;
     }
-    int deleteFront()
-    {
+    int deleteFront() {
         if (isEmpty())
             return -1;
 
         int temp = arr[0];
-        for (int i = 0; i < size - 1; i++)
-        {
+        for (int i = 0; i < size - 1; i++) {
             arr[i] = arr[i + 1];
         }
         size--;
         return temp;
     }
-    int getFront()
-    {
+    int getFront() {
         if (isEmpty())
             return -1;
 
@@ -84,43 +69,34 @@ public:
     }
 };
 //^EFICIENT IMPLEMEMNTAION
-class Deq
-{
+class Deq {
 
     int front;
     int size;
     int cap;
-    int *arr;
+    int* arr;
 
-public:
-    Deq(int c)
-    {
+  public:
+    Deq(int c) {
         front = 0;
 
         size = 0;
         cap = c;
         arr = new int[c];
     }
-    bool isFull()
-    {
-        return (size == cap);
-    }
-    bool isEmpty()
-    {
-        return (size == 0);
-    }
-    void insertRear(int x)
-    {
+    bool isFull() { return (size == cap); }
+    bool isEmpty() { return (size == 0); }
+    void insertRear(int x) {
         if (isFull())
             return;
 
-        int newRear=(front+size)%cap;//!front+size gives us the rear thats why we dont use extra rear pointer
-        arr[newRear]=x;
+        int newRear = (front + size) %
+                      cap; //! front+size gives us the rear thats why we dont use extra rear pointer
+        arr[newRear] = x;
         size++;
     }
 
-    int deleteRear()
-    {
+    int deleteRear() {
         if (isEmpty())
             return -1;
 
@@ -129,24 +105,21 @@ public:
         size--;
         return temp;
     }
-    int getRear()
-    {
+    int getRear() {
         if (isEmpty())
             return -1;
 
-        return arr[(front+size-1)%cap];
+        return arr[(front + size - 1) % cap];
     }
-    void insertFront(int x)
-    {
+    void insertFront(int x) {
         if (isFull())
             return;
 
-        front=(front-1+cap)%cap;
-        arr[front]=x;
+        front = (front - 1 + cap) % cap;
+        arr[front] = x;
         size++;
     }
-    int deleteFront()
-    {
+    int deleteFront() {
         if (isEmpty())
             return;
 
@@ -156,9 +129,8 @@ public:
         size--;
         return temp;
     }
-    
-    int getFront()
-    {
+
+    int getFront() {
         if (isEmpty())
             return -1;
 
@@ -166,8 +138,4 @@ public:
     }
 };
 
-int main()
-{
-
-    return 0;
-}
+int main() { return 0; }

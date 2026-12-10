@@ -50,20 +50,16 @@ using namespace std;
 //     return ans;
 // }
 //! ONE MORE HASHING BASED SOLTUION
-int LongestSunsequence(vector<int> arr)
-{
+int LongestSunsequence(vector<int> arr) {
     int n = arr.size();
     unordered_set<int> s(arr.begin(), arr.end());
     int curr = 0, ans = 0;
 
-    for (int i = 0; i < n; i++)
-    {
-        if (s.find(arr[i] - 1) == s.end())
-        {
+    for (int i = 0; i < n; i++) {
+        if (s.find(arr[i] - 1) == s.end()) {
 
             curr = 1;
-            while (s.find(arr[i] + curr) != s.end())
-            {
+            while (s.find(arr[i] + curr) != s.end()) {
                 curr++;
                 ans = max(curr, ans);
             }
@@ -74,9 +70,8 @@ int LongestSunsequence(vector<int> arr)
     return ans;
 }
 
-int main()
-{
-    vector<int> arr = {10,30, 20};
+int main() {
+    vector<int> arr = {10, 30, 20};
     cout << LongestSunsequence(arr);
     return 0;
 }

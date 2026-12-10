@@ -1,13 +1,12 @@
 #include <iostream>
 #include <string.h>
 using namespace std;
-int main()
-{
+int main() {
     int arr[] = {4, 7, 0, 1, 2, 4}, n;
 
     n = sizeof(arr) / sizeof(arr[0]);
 
-    //!using while loop
+    //! using while loop
 
     // int i=0,j=n-1;
 
@@ -19,18 +18,16 @@ int main()
     //    i++,j--;
     // }
 
-    //!using for loop
+    //! using for loop
     int j = n - 1;
 
-    for (int i = 0; i < n / 2; i++)
-    {
+    for (int i = 0; i < n / 2; i++) {
         int temp = arr[j];
         arr[j] = arr[i];
         arr[i] = temp;
         j--;
     }
-    for (int i = 0; i < n; i++)
-    {
+    for (int i = 0; i < n; i++) {
         cout << arr[i];
     }
 

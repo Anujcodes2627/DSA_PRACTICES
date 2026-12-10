@@ -38,27 +38,22 @@ using namespace std;
 
 //! Effiecient solution
 const int CHAR = 256;
-bool aresame(int arr1[], int arr2[])
-{
-    for (int i = 0; i < CHAR; i++)
-    {
+bool aresame(int arr1[], int arr2[]) {
+    for (int i = 0; i < CHAR; i++) {
         if (arr1[i] != arr2[i])
             return false;
     }
     return true;
 }
-bool isPresent(string patt, string txt)
-{
+bool isPresent(string patt, string txt) {
     int CT[CHAR] = {0}, CP[CHAR] = {0};
 
-    for (int i = 0; i < patt.length(); i++)
-    {
+    for (int i = 0; i < patt.length(); i++) {
         CT[txt[i]]++;
         CP[patt[i]]++;
     }
 
-    for (int i = patt.length(); i < txt.length(); i++)
-    {
+    for (int i = patt.length(); i < txt.length(); i++) {
         if (aresame(CT, CP))
             return true;
 
@@ -68,8 +63,7 @@ bool isPresent(string patt, string txt)
 
     return false;
 }
-int main()
-{
+int main() {
     string patt = "frog";
     string txt = "geeksforgeeks";
     cout << isPresent(patt, txt);

@@ -26,16 +26,14 @@ using namespace std;
 //     }
 //     return count;
 // }
-int SizeOfTree(Node *root)
-{
-    if(root==nullptr)return 0;
+int SizeOfTree(Node* root) {
+    if (root == nullptr)
+        return 0;
 
-    return SizeOfTree(root->left)+SizeOfTree(root->right)+1;
-
+    return SizeOfTree(root->left) + SizeOfTree(root->right) + 1;
 }
-int main()
-{
-      Node *root = new Node(10);
+int main() {
+    Node* root = new Node(10);
     root->left = new Node(20);
     root->right = new Node(30);
     root->right->right = new Node(60);
@@ -43,6 +41,6 @@ int main()
     root->left->right = new Node(50);
     root->left->right->left = new Node(70);
     root->left->right->right = new Node(80);
-    cout<<SizeOfTree(root);
+    cout << SizeOfTree(root);
     return 0;
 }

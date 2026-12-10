@@ -11,17 +11,14 @@ using namespace std;
 // }
 
 //! normal solution
-int fab(int k)
-{
+int fab(int k) {
     int f = 0, s = 1, n;
 
-    for (int i = 0; i < k; i++)
-    {
+    for (int i = 0; i < k; i++) {
         if (i <= 1)
-           cout<< i;
+            cout << i;
 
-        else
-        {
+        else {
 
             n = f + s;
             f = s;
@@ -29,15 +26,12 @@ int fab(int k)
             cout << n;
         }
     }
-    
 }
 
-int main()
-{
+int main() {
     int n;
     cin >> n;
-    for (int i = 0; i < n; i++)
-    {
+    for (int i = 0; i < n; i++) {
         cout << fab(i);
     }
 

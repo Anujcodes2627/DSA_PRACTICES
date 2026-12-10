@@ -1,4 +1,4 @@
-#include<iostream>
+#include <iostream>
 
 using namespace std;
 
@@ -17,21 +17,19 @@ using namespace std;
 //     return true;
 // }
 
-bool ispow2(int n)
-{
-    if(n==0)
-    return false;
+bool ispow2(int n) {
+    if (n == 0)
+        return false;
 
-    return ((n&(n-1))==0);
+    return ((n & (n - 1)) == 0);
 
-     //!onlr line expression for above
+    //! onlr line expression for above
     //  return (n!=0)&&((n&(n-1))==0);
 }
 
-int main()
-{
+int main() {
     int k;
-    cin>>k;
-    cout<<ispow2(k);
+    cin >> k;
+    cout << ispow2(k);
     return 0;
 }

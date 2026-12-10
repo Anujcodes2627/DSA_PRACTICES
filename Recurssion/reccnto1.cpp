@@ -1,17 +1,15 @@
-#include<iostream>
-#include<string.h>
+#include <iostream>
+#include <string.h>
 using namespace std;
 
-void fun(int n)
-{
-    if(n==0)
-    return ;
+void fun(int n) {
+    if (n == 0)
+        return;
 
-    cout<<n<<endl;
-    fun(n-1);
+    cout << n << endl;
+    fun(n - 1);
 }
-int main()
-{
+int main() {
     fun(5);
-return 0;
+    return 0;
 }

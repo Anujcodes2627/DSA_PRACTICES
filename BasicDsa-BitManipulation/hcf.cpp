@@ -1,13 +1,10 @@
-#include<iostream>
+#include <iostream>
 using namespace std;
 
-int hcf(int a,int b)
-{
-    int r=min(a,b);
-    while(r>0)
-    {
-        if(a%r==0 && b%r==0)
-        {
+int hcf(int a, int b) {
+    int r = min(a, b);
+    while (r > 0) {
+        if (a % r == 0 && b % r == 0) {
             break;
         }
         r--;
@@ -37,11 +34,9 @@ int hcf(int a,int b)
 //     return hcf3(b,a%b);
 // }
 
-
-int main()
-{
-    int a,b;
-    cin>>a>>b;
-    cout<<hcf(a,b);
+int main() {
+    int a, b;
+    cin >> a >> b;
+    cout << hcf(a, b);
     return 0;
 }

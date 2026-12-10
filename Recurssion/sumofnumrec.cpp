@@ -16,10 +16,9 @@ using namespace std;
 //     cout << r;
 // }
 //*RECURSIVE SOLUTION
-int  sum(int n)
-{
-    if (n == 0){
-        
+int sum(int n) {
+    if (n == 0) {
+
         return 0;
     }
 
@@ -29,8 +28,7 @@ int  sum(int n)
     return s + sum(n / 10);
 }
 
-int main()
-{
+int main() {
     cout << sum(38);
     return 0;
 }

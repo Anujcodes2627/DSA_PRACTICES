@@ -1,25 +1,20 @@
 #include <bits/stdc++.h>
 using namespace std;
 //^NON-HASHING BASED SOLUTION BASED ON SLIDING WINDOW APPROACH
-bool isPresent(vector<int> arr)
-{
+bool isPresent(vector<int> arr) {
     int i = 0, j = arr.size() - 1;
     int window = 0;
-    for (int end = 0; end <= j; end++)
-    {
+    for (int end = 0; end <= j; end++) {
         window += arr[end];
 
-        while (window > 0 && i <= end)
-        {
+        while (window > 0 && i <= end) {
             window -= arr[i];
             i++;
         }
 
-        if (window == 0)
-        {
+        if (window == 0) {
             return true;
         }
-       
     }
     return false;
 }
@@ -45,9 +40,8 @@ bool isPresent(vector<int> arr)
 //     return false;
 
 // }
-int main()
-{
-     vector<int>arr={5,8,-4,-4,9,-2,-2};
-    cout<<isPresent(arr);
+int main() {
+    vector<int> arr = {5, 8, -4, -4, 9, -2, -2};
+    cout << isPresent(arr);
     return 0;
 }

@@ -1,7 +1,6 @@
 #include <bits/stdc++.h>
 using namespace std;
-int main()
-{
+int main() {
     unordered_set<int> s;
 
     s.insert(10);
@@ -9,19 +8,15 @@ int main()
     s.insert(30);
     s.insert(40);
     s.insert(50);
-    for (auto x : s)
-    {
+    for (auto x : s) {
         cout << x << " ";
     }
     cout << endl;
-    //^find() FUNCTION USED TO FIND ELEMENTS IN UNORDERED_SET IT RETURN ITERATOR TO THAT ELEMENT IF PRESENT
-    //^ELSE IF NOT PRESENT THEN IT RETURN REFRENCE TO END()
-    if (s.find(20) != s.end())
-    {
+    //^find() FUNCTION USED TO FIND ELEMENTS IN UNORDERED_SET IT RETURN ITERATOR TO THAT ELEMENT IF
+    //PRESENT ^ELSE IF NOT PRESENT THEN IT RETURN REFRENCE TO END()
+    if (s.find(20) != s.end()) {
         cout << "Present" << endl;
-    }
-    else
-    {
+    } else {
         cout << "Not Present" << endl;
     }
     //^count() FUNCTION USED AS ALTERNATIVE TO find() FUNCTION IT RETURNS 1 IF PRESENT ELSE 0
@@ -37,29 +32,25 @@ int main()
     s.insert(40);
     s.insert(50);
     //& BEFORE ERASE
-    for (auto x : s)
-    {
+    for (auto x : s) {
         cout << x << " ";
     }
     cout << "REMAINING SIZE -->" << s.size() << endl;
 
     s.erase(10); //~ SIMPLE ERASE FUNCTION
-    for (auto x : s)
-    {
+    for (auto x : s) {
         cout << x << " ";
     }
     cout << "REMAINING SIZE -->" << s.size() << endl;
 
     auto it = s.find(20);
     s.erase(it);
-    for (auto x : s)
-    {
+    for (auto x : s) {
         cout << x << " ";
     }
     cout << "REMAINING SIZE -->" << s.size() << endl;
     s.erase(s.begin(), s.end());
-    for (auto x : s)
-    {
+    for (auto x : s) {
         cout << x << " ";
     }
     cout << "REMAINING SIZE -->" << s.size() << endl;

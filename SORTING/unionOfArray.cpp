@@ -23,8 +23,8 @@ using namespace std;
 //     }
 // }
 
-//! APPROACH BASED ON MERGE SORT 
-//!T.C =O(M+N) A.S=O(1)
+//! APPROACH BASED ON MERGE SORT
+//! T.C =O(M+N) A.S=O(1)
 //*own idea
 // void unionOfArr(int a[], int b[], int n, int m)
 // {
@@ -85,60 +85,46 @@ using namespace std;
 // }
 //! APPROACH BASED ON MERGE SORT
 //*SAME AS own idea BUT LITTLE BIT DIFF
-//!T.C =O(M+N) A.S=O(1)
-void unionOfArr(int a[], int b[], int n, int m)
-{
+//! T.C =O(M+N) A.S=O(1)
+void unionOfArr(int a[], int b[], int n, int m) {
     int i = 0, j = 0;
 
-    while (i < n && j < m)
-    {
-        if (i > 0 && a[i] == a[i - 1])
-        {
+    while (i < n && j < m) {
+        if (i > 0 && a[i] == a[i - 1]) {
             i++;
             continue;
         }
-        if (j > 0 && b[j] == b[j - 1])
-        {
+        if (j > 0 && b[j] == b[j - 1]) {
             j++;
             continue;
         }
-        if (a[i] < b[j])
-        {
+        if (a[i] < b[j]) {
             cout << a[i] << " ";
             i++;
-        }
-        else if (a[i] > b[j])
-        {
+        } else if (a[i] > b[j]) {
             cout << b[j] << " ";
             j++;
-        }
-        else
-        {
+        } else {
             cout << a[i] << " ";
             j++;
             i++;
         }
     }
-    while (i < n)
-    {
-        if (i > 0 && a[i] != a[i - 1])
-        {
+    while (i < n) {
+        if (i > 0 && a[i] != a[i - 1]) {
             cout << a[i] << " ";
             i++;
         }
     }
-    while (j < m)
-    {
-        if (j > 0 && b[j] != b[j - 1])
-        {
+    while (j < m) {
+        if (j > 0 && b[j] != b[j - 1]) {
 
             cout << b[j] << " ";
             j++;
         }
     }
 }
-int main()
-{
+int main() {
     int a[] = {2, 3, 3, 3, 4, 4};
     int b[] = {4, 4};
     int n = sizeof(a) / sizeof(a[0]);

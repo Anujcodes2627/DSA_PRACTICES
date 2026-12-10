@@ -1,13 +1,11 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
 struct Node {
     int data;
-    Node * next;
-    Node(int x)
-    {
-        data=x;
-        next=nullptr;
-
+    Node* next;
+    Node(int x) {
+        data = x;
+        next = nullptr;
     }
 };
 // //*Method 1 using For loop
@@ -40,24 +38,22 @@ struct Node {
 //     return ;
 // }
 //*Method 3 using do while loop
-void Traversal(Node * head)
-{
-    if(head==nullptr)return;
-    Node *ptr=head;
-    do{
-        cout<<ptr->data<<"->";
-        ptr=ptr->next;      
-    }while(ptr!=head);
+void Traversal(Node* head) {
+    if (head == nullptr)
+        return;
+    Node* ptr = head;
+    do {
+        cout << ptr->data << "->";
+        ptr = ptr->next;
+    } while (ptr != head);
 }
-int main()
-{
-    Node *head=new Node(10);
-    head->next=new Node(5);
-    head->next->next=new Node(20);
-    head->next->next->next=new Node(15);
-    head->next->next->next->next=head;
+int main() {
+    Node* head = new Node(10);
+    head->next = new Node(5);
+    head->next->next = new Node(20);
+    head->next->next->next = new Node(15);
+    head->next->next->next->next = head;
     Traversal(head);
 
-    
-return 0;
+    return 0;
 }

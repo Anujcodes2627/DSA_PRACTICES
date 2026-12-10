@@ -24,21 +24,17 @@ using namespace std;
 //     return false;
 // }
 //^HASHING BASED SOLUTION COMBINED WITH PREFIXSUM T.C=O(N) A.S=O(N)
-bool isPresent(vector<int> arr, int sum)
-{
+bool isPresent(vector<int> arr, int sum) {
     unordered_set<int> s;
 
     int pre_sum = 0;
 
-    for (int i = 0; i < arr.size(); i++)
-    {
+    for (int i = 0; i < arr.size(); i++) {
         pre_sum += arr[i];
-        if (s.find(pre_sum - sum) != s.end())
-        {
+        if (s.find(pre_sum - sum) != s.end()) {
             return true;
         }
-        if (pre_sum == sum)
-        {
+        if (pre_sum == sum) {
             return true;
         }
         s.insert(pre_sum);
@@ -46,8 +42,7 @@ bool isPresent(vector<int> arr, int sum)
     return false;
 }
 
-int main()
-{
+int main() {
     vector<int> arr = {3, 3, 5, 6};
     cout << isPresent(arr, 10);
     return 0;

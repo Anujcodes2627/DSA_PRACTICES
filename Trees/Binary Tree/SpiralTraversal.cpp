@@ -89,54 +89,43 @@ using namespace std;
 //     }
 // }
 //^Using stack and queue
-void Traversal(Node *root)
-{
+void Traversal(Node* root) {
     if (root == nullptr)
         return;
 
     stack<int> st;
-    queue<Node *> q;
+    queue<Node*> q;
     bool reverse = false;
     q.push(root);
-    while (!q.empty())
-    {
-   
+    while (!q.empty()) {
+
         int count = q.size();
-        for (int i = 0; i < count; i++)
-        {
-            Node *curr = q.front();
+        for (int i = 0; i < count; i++) {
+            Node* curr = q.front();
             q.pop();
-            if (reverse)
-            {
+            if (reverse) {
                 st.push(curr->key);
-            }
-            else{
-                cout<<curr->key<<" ";
-                if (curr->left){
+            } else {
+                cout << curr->key << " ";
+                if (curr->left) {
                     q.push(curr->left);
-                    
                 }
-                if(curr->right)
-                {
+                if (curr->right) {
                     q.push(curr->right);
                 }
-                
             }
         }
-        if(reverse)
-        {
-            while(!st.empty())
-            {
-            cout<<st.top()<<" ";
-            st.pop();
+        if (reverse) {
+            while (!st.empty()) {
+                cout << st.top() << " ";
+                st.pop();
             }
         }
-        reverse=!reverse;
+        reverse = !reverse;
     }
 }
 
-int main()
-{
+int main() {
     // Node *root = new Node(1);
     // root->left = new Node(2);
     // root->right = new Node(3);
@@ -147,7 +136,7 @@ int main()
     // root->left->left->left = new Node(8);
     // root->left->left->right = new Node(9);
     // root->right->left->right = new Node(10);
-    Node *root = new Node(10);
+    Node* root = new Node(10);
     root->left = new Node(20);
     root->right = new Node(30);
     root->right->left = new Node(40);

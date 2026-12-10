@@ -2,7 +2,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-// A recursive function that find articulation 
+// A recursive function that find articulation
 // points using DFS traversal
 // adj[] --> Adjacency List representation of the graph
 // u --> The vertex to be visited next
@@ -13,10 +13,8 @@ using namespace std;
 // rooted with current vertex
 // parent --> Stores the parent vertex in DFS tree
 // isAP[] --> Stores articulation points
-void APUtil(vector<int> adj[], int u, bool visited[],
-            int disc[], int low[], int& time, int parent,
-            bool isAP[])
-{
+void APUtil(vector<int> adj[], int u, bool visited[], int disc[], int low[], int& time, int parent,
+            bool isAP[]) {
     //! Count of children in DFS Tree
     int children = 0;
 
@@ -54,12 +52,11 @@ void APUtil(vector<int> adj[], int u, bool visited[],
         isAP[u] = true;
 }
 
-void AP(vector<int> adj[], int V)
-{
-    int disc[V] = { 0 };
+void AP(vector<int> adj[], int V) {
+    int disc[V] = {0};
     int low[V];
-    bool visited[V] = { false };
-    bool isAP[V] = { false };
+    bool visited[V] = {false};
+    bool isAP[V] = {false};
     int time = 0, par = -1;
 
     //! Adding this loop so that the
@@ -67,8 +64,7 @@ void AP(vector<int> adj[], int V)
     //! disconnected graph
     for (int u = 0; u < V; u++)
         if (!visited[u])
-            APUtil(adj, u, visited, disc, low,
-                   time, par, isAP);
+            APUtil(adj, u, visited, disc, low, time, par, isAP);
 
     //! Printing the APs
     for (int u = 0; u < V; u++)
@@ -77,14 +73,12 @@ void AP(vector<int> adj[], int V)
 }
 
 //! Utility function to add an edge
-void addEdge(vector<int> adj[], int u, int v)
-{
+void addEdge(vector<int> adj[], int u, int v) {
     adj[u].push_back(v);
     adj[v].push_back(u);
 }
 
-int main()
-{
+int main() {
     //! Create graphs given in above diagrams
     cout << "Articulation points in first graph \n";
     int V = 5;

@@ -1,44 +1,33 @@
 #include <bits/stdc++.h>
 #include "SingleBAsefile.cpp"
 using namespace std;
-Node *Segregate(Node *head)
-{
+Node* Segregate(Node* head) {
     if (head == nullptr || head->next == nullptr)
         return head;
 
-    Node *evedummuy = new Node;
+    Node* evedummuy = new Node;
     bool e1flag = 0;
     bool o1flag = 0;
-    Node *eve = evedummuy;
+    Node* eve = evedummuy;
 
-    Node *odddummy = new Node;
-    Node *odd = odddummy;
-    Node *ptr = head;
+    Node* odddummy = new Node;
+    Node* odd = odddummy;
+    Node* ptr = head;
 
-    while (ptr != nullptr)
-    {
-        if (ptr->data % 2 == 0)
-        {
-            if (e1flag == 0)
-            {
+    while (ptr != nullptr) {
+        if (ptr->data % 2 == 0) {
+            if (e1flag == 0) {
                 evedummuy->data = ptr->data;
                 e1flag = 1;
-            }
-            else
-            {
+            } else {
                 eve->next = ptr;
                 eve = eve->next;
             }
-        }
-        else
-        {
-            if (o1flag == 0)
-            {
+        } else {
+            if (o1flag == 0) {
                 odddummy->data = ptr->data;
                 o1flag = 1;
-            }
-            else
-            {
+            } else {
                 odd->next = ptr;
                 odd = odd->next;
             }
@@ -46,10 +35,9 @@ Node *Segregate(Node *head)
         ptr = ptr->next;
     }
 
-    if (evedummuy->data != 0 && odddummy->data != 0)
-    {
+    if (evedummuy->data != 0 && odddummy->data != 0) {
         eve->next = odddummy;
-        odd->next=nullptr;
+        odd->next = nullptr;
         return evedummuy;
     }
 
@@ -58,9 +46,8 @@ Node *Segregate(Node *head)
     else
         return evedummuy;
 }
-int main()
-{
-    Node *head = new Node(17);
+int main() {
+    Node* head = new Node(17);
     head->next = new Node(5);
     head->next->next = new Node(81);
     head->next->next->next = new Node(121);

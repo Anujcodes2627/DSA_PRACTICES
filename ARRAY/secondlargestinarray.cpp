@@ -2,15 +2,12 @@
 
 #include <string.h>
 using namespace std;
-int largestnum(int arr[], int n)
-{
+int largestnum(int arr[], int n) {
     int max = 0;
     int i, k = 0;
 
-    for (i = 0; i < n; i++)
-    {
-        if (max < arr[i])
-        {
+    for (i = 0; i < n; i++) {
+        if (max < arr[i]) {
             max = arr[i];
             k = i;
         }
@@ -47,29 +44,22 @@ int largestnum(int arr[], int n)
 
 //}
 //! ONE MORE SOLUTION WORKS ON ONLY ONE TRAVERSAL OF THE ARRAY
-int secondlargest(int arr[], int n)
-{
+int secondlargest(int arr[], int n) {
     int secondlar = INT_MIN, first = INT_MIN;
 
-    for (int i = 0; i < n; i++)
-    {
-        if (arr[i] > first)
-        {
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > first) {
             secondlar = first;
             first = arr[i];
-        }
-        else if (arr[i] != first)
-        {
-            if (arr[i] > secondlar && arr[i] < first)
-            {
+        } else if (arr[i] != first) {
+            if (arr[i] > secondlar && arr[i] < first) {
                 secondlar = arr[i];
             }
         }
     }
     return secondlar;
 }
-int main()
-{
+int main() {
     int arr[] = {15, 20, 78, 4, 8};
     int n = sizeof(arr) / sizeof(arr[0]);
 

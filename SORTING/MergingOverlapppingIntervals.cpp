@@ -34,49 +34,38 @@
 //     cout<<ans[i].first<<" "<<ans[i].second<<" "<<endl;
 //    }
 
-    
-
 //     return 0;
 // }
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
-struct Interval
-{
-int s,e;
+struct Interval {
+    int s, e;
 };
 
-bool mycomp(Interval a,Interval b){ return a.s < b.s; }
+bool mycomp(Interval a, Interval b) { return a.s < b.s; }
 
-void MergedInterval(Interval arr[],int n)
-{
-    sort(arr,arr+n,mycomp);
+void MergedInterval(Interval arr[], int n) {
+    sort(arr, arr + n, mycomp);
 
-    int idx=0;
-    for(int i=1;i<n;i++)
-    {
-        if(arr[idx].e>arr[i].s)
-        {
-            arr[idx].e=max(arr[idx].e,arr[i].e);
-            arr[idx].s=min(arr[idx].s,arr[i].s);
+    int idx = 0;
+    for (int i = 1; i < n; i++) {
+        if (arr[idx].e > arr[i].s) {
+            arr[idx].e = max(arr[idx].e, arr[i].e);
+            arr[idx].s = min(arr[idx].s, arr[i].s);
 
-        }
-        else{
+        } else {
             idx++;
-            arr[idx]=arr[i];
+            arr[idx] = arr[i];
         }
     }
     for (int i = 0; i <= idx; i++)
         cout << "[" << arr[i].s << ", " << arr[i].e << "] ";
 }
- 
 
-
-int main()
-{
-    Interval arr[]
-        = { { 1,3 }, { 2, 4 }, { 5,7 }, { 6,9 } };
+int main() {
+    Interval arr[] = {{1, 3}, {2, 4}, {5, 7}, {6, 9}};
     int n = sizeof(arr) / sizeof(arr[0]);
-   MergedInterval(arr, n);
+    MergedInterval(arr, n);
     return 0;
-return 0;
+    return 0;
 }

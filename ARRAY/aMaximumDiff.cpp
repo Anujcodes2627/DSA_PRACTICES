@@ -20,19 +20,16 @@ using namespace std;
 //     return diff;
 // }
 //! EFFICIENT APPROACH WITH 0(N) T.C
-int maximunDiff(int arr[], int n)
-{
+int maximunDiff(int arr[], int n) {
     int diff = arr[1] - arr[0], minval = arr[0];
 
-    for (int i = 1; i < n; i++)
-    {
+    for (int i = 1; i < n; i++) {
         diff = max(diff, arr[i] - minval);
         minval = min(diff, arr[i]);
     }
     return diff;
 }
-int main()
-{
+int main() {
     int arr[] = {10, 20, 30}, n;
 
     n = sizeof(arr) / sizeof(arr[0]);
@@ -40,4 +37,3 @@ int main()
 
     return 0;
 }
-

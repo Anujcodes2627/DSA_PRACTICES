@@ -29,15 +29,13 @@ using namespace std;
 
 //     return false;
 // }
-bool Rotations(string &s1, string &s2){
-    if(s1.length()!=s2.length())
-    {
+bool Rotations(string& s1, string& s2) {
+    if (s1.length() != s2.length()) {
         return false;
     }
-    return ((s1+s1).find(s2)!=string::npos);
+    return ((s1 + s1).find(s2) != string::npos);
 }
-int main()
-{
+int main() {
     string s1 = "ABAB", s2 = "BABA";
     cout << Rotations(s1, s2);
 

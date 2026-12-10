@@ -1,19 +1,17 @@
 #include <bits/stdc++.h>
 using namespace std;
-int main()
-{
+int main() {
 
-    //!ways intializing pairs
+    //! ways intializing pairs
 
-    pair<int, int> p,q;
-    pair<int, int> pair2 = { 3, 4 };
-    //!before assign
-    
+    pair<int, int> p, q;
+    pair<int, int> pair2 = {3, 4};
+    //! before assign
 
     // p.first = 1;
     // p.second = 2;
     // cout << p.first << "\t" << p.second<<"\n";
-    //!array of pairs
+    //! array of pairs
 
     // pair<int, int> arr[2];
 
@@ -29,17 +27,16 @@ int main()
 
     //     cout << "{"<<arr[i].first<<","<<arr[i].second<<"}"<<"\t";
 
-       
     // }
 
     //*DIFF FUNCTIONS IN PAIRS
 
-    //!MAKE_PAIRS
+    //! MAKE_PAIRS
 
-    p=make_pair(1,2);
-    q=make_pair(3,4);
+    p = make_pair(1, 2);
+    q = make_pair(3, 4);
 
-    //!swap pairs
+    //! swap pairs
     // cout<<"Before swap"<<"\n";
     // cout<<p.first<<"\t";
     // cout<<p.second <<endl;
@@ -53,16 +50,11 @@ int main()
     // cout<<q.first<<"\t" ;
     // cout<<q.second<<endl;
 
-    //!TIE FUNCTION
-    pair<int, int> pair1 = { 1, 2 };
+    //! TIE FUNCTION
+    pair<int, int> pair1 = {1, 2};
     int a, b;
     tie(a, b) = pair1;
     cout << a << " " << b << "\n";
-
-
-
-
-
 
     return 0;
 }

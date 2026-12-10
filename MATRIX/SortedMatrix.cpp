@@ -14,7 +14,7 @@ using namespace std;
 //         }
 //         cout<<endl;
 //     }
-//cout<<"Not Found:";
+// cout<<"Not Found:";
 //}
 //! Binary Search Based Approach
 // void Search(vector<vector<int>>arr,int target)
@@ -43,36 +43,28 @@ using namespace std;
 //     cout<<"Not Found:";
 // }
 //! LEC BASED SOLUTION
-void Search(vector<vector<int>> arr, int target)
-{
+void Search(vector<vector<int>> arr, int target) {
     int n = arr.size();
-    int row = 0, left =n- 1;
+    int row = 0, left = n - 1;
 
-    while (row < n && left >= 0)
-    {
-        if(arr[row][left]==target)
-        {
-            cout<<"("<<row<<","<<left<<")";
+    while (row < n && left >= 0) {
+        if (arr[row][left] == target) {
+            cout << "(" << row << "," << left << ")";
             return;
 
-        }
-        else if(arr[row][left]>target)
-        {
+        } else if (arr[row][left] > target) {
             left--;
 
-        }
-        else{
+        } else {
             row++;
-            
-
         }
     }
-    cout<<"Not Found:";
+    cout << "Not Found:";
 }
 
-int main()
-{
-    vector<vector<int>> arr = {{10, 20, 30, 40}, {15, 25, 35, 45}, {27, 29, 37, 48}, {32, 33, 39, 50}};
+int main() {
+    vector<vector<int>> arr = {
+        {10, 20, 30, 40}, {15, 25, 35, 45}, {27, 29, 37, 48}, {32, 33, 39, 50}};
     Search(arr, 20);
     return 0;
 }

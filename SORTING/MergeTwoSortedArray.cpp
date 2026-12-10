@@ -19,44 +19,36 @@ using namespace std;
 //     }
 // }
 //! EFFICIENT APPROACH T.C 0(M+N) A.S O(M+M)
-void mergeArray(int a[], int b[], int m, int n)
-{
+void mergeArray(int a[], int b[], int m, int n) {
     int c[m + n];
     int i = 0, j = 0, k = 0;
 
-    while (i < m && j < n)
-    {
-        if (a[i] <= b[j])
-        {
+    while (i < m && j < n) {
+        if (a[i] <= b[j]) {
             c[k] = a[i];
             i++, k++;
         }
 
-        else
-        {
+        else {
             c[k] = b[j];
             k++, j++;
         }
     }
 
-    while (i < m)
-    {
+    while (i < m) {
         c[k] = a[i];
         k++, i++;
     }
-    while (j < n)
-    {
+    while (j < n) {
         c[k] = b[j];
         k++, j++;
     }
-    for (int i = 0; i < m + n; i++)
-    {
+    for (int i = 0; i < m + n; i++) {
         cout << c[i];
     }
 }
 
-int main()
-{
+int main() {
     int a[] = {1, 2, 3, 4, 5};
     int b[] = {6, 7, 8, 9};
     int m = sizeof(a) / sizeof(a[0]);

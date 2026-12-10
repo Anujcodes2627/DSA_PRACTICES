@@ -11,16 +11,14 @@ using namespace std;
 //     cout << n;
 //}
 //! TAIL RECURRSIVE SOLUTION
-void fun(int n, int k = 1)
-{
+void fun(int n, int k = 1) {
 
     if (n == 0)
         return;
     cout << k << endl;
     fun(n - 1, k + 1);
 }
-int main()
-{
+int main() {
     fun(4);
     return 0;
 }

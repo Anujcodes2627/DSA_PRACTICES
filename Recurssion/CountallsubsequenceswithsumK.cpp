@@ -1,9 +1,11 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
 
 int recc(vector<int>& nums, int k, int j) {
-    if (k == 0) return 1;
-    if (j == nums.size()) return 0;
+    if (k == 0)
+        return 1;
+    if (j == nums.size())
+        return 0;
 
     // Choose current element
     int take = 0;
@@ -17,15 +19,12 @@ int recc(vector<int>& nums, int k, int j) {
     return take + notTake;
 }
 
-int countSubsequenceWithTargetSum(vector<int>& nums, int k) {
-    return recc(nums, k, 0);
-}
+int countSubsequenceWithTargetSum(vector<int>& nums, int k) { return recc(nums, k, 0); }
 
-int main()
-{
-    vector<int>nums= {4, 9, 2, 5, 1} ;
+int main() {
+    vector<int> nums = {4, 9, 2, 5, 1};
     int k = 10;
-    cout<<countSubsequenceWithTargetSum(nums,k);
+    cout << countSubsequenceWithTargetSum(nums, k);
 
-return 0;
+    return 0;
 }

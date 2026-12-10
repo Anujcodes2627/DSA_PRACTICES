@@ -2,71 +2,60 @@
 using namespace std;
 
 //^ Function to add an edge in an undirected graph
-void addEdge(vector<int> adj[], int u, int v)
-{
+void addEdge(vector<int> adj[], int u, int v) {
     adj[u].push_back(v);
     adj[v].push_back(u);
 }
 
 //^ BFS for a connected graph when the source node is given
-void BFS(vector<int> arr[], int n, int s)
-{
+void BFS(vector<int> arr[], int n, int s) {
     vector<bool> visited(n, false); //^ To track visited nodes
-    queue<int> q; //^ Queue for BFS traversal
+    queue<int> q;                   //^ Queue for BFS traversal
     q.push(s);
-    
-    while (!q.empty())
-    {
+
+    while (!q.empty()) {
         int curr = q.front(); //^ Get the front node
         q.pop();
-        cout << curr << " "; //^ Print the current node
+        cout << curr << " ";  //^ Print the current node
         visited[curr] = true; //^ Mark the node as visited
 
         //^ Traverse all adjacent nodes
-        for (auto x : arr[curr])
-        {
-            if (!visited[x])
-            {
+        for (auto x : arr[curr]) {
+            if (!visited[x]) {
                 visited[x] = true; //^ Mark as visited
-                q.push(x); //^ Push adjacent node to the queue
+                q.push(x);         //^ Push adjacent node to the queue
             }
         }
     }
 }
 
 //^ BFS function for a graph where the source is not given and may be disconnected
-void BFS2(vector<int> arr[], int s, vector<bool> &visited)
-{
+void BFS2(vector<int> arr[], int s, vector<bool>& visited) {
     queue<int> q; //^ Queue for BFS traversal
     q.push(s);
     visited[s] = true; //^ Mark the source node as visited
-    
-    while (!q.empty())
-    {
+
+    while (!q.empty()) {
         int curr = q.front(); //^ Get the front node
         q.pop();
         cout << curr << " "; //^ Print the current node
 
         //^ Traverse all adjacent nodes
-        for (auto x : arr[curr])
-        {
-            if (!visited[x])
-            {
+        for (auto x : arr[curr]) {
+            if (!visited[x]) {
                 visited[x] = true; //^ Mark as visited
-                q.push(x); //^ Push adjacent node to the queue
+                q.push(x);         //^ Push adjacent node to the queue
             }
         }
     }
 }
 
 //^ Function to handle disconnected graphs and call BFS on each component
-void BFSDist(vector<int> arr[], int V)
-{
+void BFSDist(vector<int> arr[], int V) {
     vector<bool> visited(V, false); //^ To track visited nodes
-    
+
     //^ Loop through all vertices
-    for (int i = 0; i < V; i++)
-    {
+    for (int i = 0; i < V; i++) {
         if (visited[i] == false) //^ If the node is not visited, perform BFS
         {
             BFS2(arr, i, visited);
@@ -74,9 +63,8 @@ void BFSDist(vector<int> arr[], int V)
     }
 }
 
-int main()
-{
-    int V = 7; //^ Number of vertices
+int main() {
+    int V = 7;          //^ Number of vertices
     vector<int> adj[V]; //^ Adjacency list representation of the graph
 
     //^ Adding edges to the graph

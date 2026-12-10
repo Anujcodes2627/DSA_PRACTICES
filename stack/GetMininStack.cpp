@@ -2,61 +2,44 @@
 using namespace std;
 
 //^O(1) implementation when we have only +ve values
-class MYStack
-{
-public:
+class MYStack {
+  public:
     vector<int> st;
     int min;
 
-    void push(int x)
-    {
-        if (st.empty())
-        {
+    void push(int x) {
+        if (st.empty()) {
             st.push_back(x);
             min = x;
-        }
-        else 
-        {
+        } else {
 
-            if (min >= x)
-            {
+            if (min >= x) {
                 st.push_back(x - min);
                 min = x;
-            }
-            else
-            {
+            } else {
                 st.push_back(x);
             }
         }
     }
 
-    int pop()
-    {
+    int pop() {
         int temp = st.back();
-        if (temp < 0)
-        {
+        if (temp < 0) {
             int res = min;
-            min = min-temp;
+            min = min - temp;
             st.pop_back();
             return temp;
-        }
-        else{
+        } else {
             st.pop_back();
             return temp;
         }
     }
-    int getmin()
-    {
-        if(!st.empty())
-        return min;
+    int getmin() {
+        if (!st.empty())
+            return min;
 
         return -1;
     }
-
 };
 
-
-  int main()
-  {
-
-  }
+int main() {}

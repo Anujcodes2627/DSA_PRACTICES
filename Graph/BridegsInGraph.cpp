@@ -3,27 +3,23 @@
 using namespace std;
 
 // A class that represents an undirected graph
-class Graph
-{
+class Graph {
     int V;          // No. of vertices
-    list<int> *adj; // A dynamic array of adjacency lists
-    void bridgeUtil(int u, vector<bool> &visited, vector<int> &disc,
-                    vector<int> &low, int parent);
+    list<int>* adj; // A dynamic array of adjacency lists
+    void bridgeUtil(int u, vector<bool>& visited, vector<int>& disc, vector<int>& low, int parent);
 
-public:
+  public:
     Graph(int V);               // Constructor
     void addEdge(int v, int w); // to add an edge to graph
     void bridge();              // prints all bridges
 };
 
-Graph::Graph(int V)
-{
+Graph::Graph(int V) {
     this->V = V;
     adj = new list<int>[V];
 }
 
-void Graph::addEdge(int v, int w)
-{
+void Graph::addEdge(int v, int w) {
     adj[v].push_back(w);
     adj[w].push_back(v); // Note: the graph is undirected
 }
@@ -34,9 +30,8 @@ void Graph::addEdge(int v, int w)
 //! visited[] --> keeps track of visited vertices
 //! disc[] --> Stores discovery times of visited vertices
 //! parent[] --> Stores parent vertices in DFS tree
-void Graph::bridgeUtil(int u, vector<bool> &visited, vector<int> &disc,
-                       vector<int> &low, int parent)
-{
+void Graph::bridgeUtil(int u, vector<bool>& visited, vector<int>& disc, vector<int>& low,
+                       int parent) {
     //! A static variable is used for simplicity, we can
     //! avoid use of static variable by passing a pointer.
     static int time = 0;
@@ -49,8 +44,7 @@ void Graph::bridgeUtil(int u, vector<bool> &visited, vector<int> &disc,
 
     //! Go through all vertices adjacent to this
     list<int>::iterator i;
-    for (i = adj[u].begin(); i != adj[u].end(); ++i)
-    {
+    for (i = adj[u].begin(); i != adj[u].end(); ++i) {
         int v = *i; //~ v is current adjacent of u
 
         //! 1. If v is parent
@@ -61,18 +55,17 @@ void Graph::bridgeUtil(int u, vector<bool> &visited, vector<int> &disc,
         //~ If 'v' is already visited and is not the parent of 'u',
         //~ it means we have found a back edge (a cycle in the graph).
         //~ A back edge connects 'u' to one of its ancestors in the DFS tree.
-        //~ This helps in determining whether 'u' is part of a cycle or if removing an edge will disconnect the graph.
-        //~ We update 'low[u]' to the minimum of its current value and 'disc[v]'
-        //~ because 'disc[v]' represents the earliest discovered ancestor we can reach from 'u' through this back edge.
-        //~ This ensures that we correctly detect bridges by tracking the lowest reachable discovery time.
-        if (visited[v])
-        {
+        //~ This helps in determining whether 'u' is part of a cycle or if removing an edge will
+        //disconnect the graph. ~ We update 'low[u]' to the minimum of its current value and
+        //'disc[v]' ~ because 'disc[v]' represents the earliest discovered ancestor we can reach
+        //from 'u' through this back edge. ~ This ensures that we correctly detect bridges by
+        //tracking the lowest reachable discovery time.
+        if (visited[v]) {
             low[u] = min(low[u], disc[v]);
         }
 
         //! 3. If v is not visited
-        else
-        {
+        else {
             parent = u;
             bridgeUtil(v, visited, disc, low, parent);
 
@@ -92,8 +85,7 @@ void Graph::bridgeUtil(int u, vector<bool> &visited, vector<int> &disc,
 
 //! DFS based function to find all bridges. It uses recursive
 //! function bridgeUtil()
-void Graph::bridge()
-{
+void Graph::bridge() {
     // Mark all the vertices as not visited disc and low as -1
     vector<bool> visited(V, false);
     vector<int> disc(V, -1);
@@ -110,8 +102,7 @@ void Graph::bridge()
 }
 
 //! Driver program to test above function
-int main()
-{
+int main() {
     // Create graphs given in above diagrams
     cout << "\nBridges in first graph \n";
     Graph g1(5);

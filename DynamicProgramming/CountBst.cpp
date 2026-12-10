@@ -4,7 +4,7 @@ using namespace std;
 //^ Function to count number of BSTs with n nodes
 int countBST(int n) {
     int dp[n + 1];
-    dp[0] = 1;  //^ Base case: one empty tree
+    dp[0] = 1; //^ Base case: one empty tree
 
     for (int i = 1; i <= n; i++) {
         dp[i] = 0;

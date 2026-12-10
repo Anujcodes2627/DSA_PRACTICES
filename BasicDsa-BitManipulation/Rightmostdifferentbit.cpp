@@ -1,19 +1,14 @@
 #include <bits/stdc++.h>
 using namespace std;
-int main()
-{
+int main() {
     if (m == n)
         return -1;
     int count = 1;
 
-    while (m != 0 || n != 0)
-    {
-        if (m & 1 != n & 1)
-        {
+    while (m != 0 || n != 0) {
+        if (m & 1 != n & 1) {
             return count;
-        }
-        else
-        {
+        } else {
             count++;
             m = m >> 1;
             n = n >> 1;

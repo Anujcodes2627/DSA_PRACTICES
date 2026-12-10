@@ -26,14 +26,12 @@ using namespace std;
 //*ACTUAL SOLUTION
 //~this code does not swaps the nodes it just point the nodes now we can swap them
 Node *pre = NULL, *first = NULL, *secn = NULL;
-void FixBst(Node *root)
-{
+void FixBst(Node* root) {
     if (root == nullptr)
         return;
     FixBst(root->left);
 
-    if (pre != NULL && root->key < pre->key)
-    {
+    if (pre != NULL && root->key < pre->key) {
         if (first == NULL)
             first = pre;
 
@@ -42,12 +40,10 @@ void FixBst(Node *root)
     pre = root;
     FixBst(root->right);
 }
-int main()
-{
+int main() {
     vector<int> arr = {4, 60, 10, 20, 8, 80, 100};
 
-    for (int x : arr)
-    {
+    for (int x : arr) {
         cout << x << " ";
     }
     return 0;

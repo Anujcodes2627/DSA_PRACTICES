@@ -1,41 +1,35 @@
 #include <bits/stdc++.h>
 #include "BaseFile.cpp"
 //^Recurrsive Solution
-int Maximum(Node *root)
-{
+int Maximum(Node* root) {
     if (root == nullptr)
         return INT_MIN;
 
     return max(root->key, max(Maximum(root->left), Maximum(root->right)));
 }
 //^Iterative Solution
-int MaximumTree(Node *root)
-{
+int MaximumTree(Node* root) {
     if (root == nullptr)
         return 0;
 
-    queue<Node *> q;
+    queue<Node*> q;
     q.push(root);
     int ans = INT_MIN;
-    while (!q.empty())
-    {
-        Node *temp = q.front();
-        ans=max(ans,temp->key);
+    while (!q.empty()) {
+        Node* temp = q.front();
+        ans = max(ans, temp->key);
         q.pop();
-        if (temp->left)
-        {
+        if (temp->left) {
             q.push(temp->left);
         }
-        if (temp->right)
-        {
+        if (temp->right) {
             q.push(temp->right);
         }
     }
     return ans;
 }
-int main()
-{
-    Node *root = new Node(10);
+int main() {
+    Node* root = new Node(10);
     root->left = new Node(20);
     root->right = new Node(30);
     root->right->right = new Node(60);

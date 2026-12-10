@@ -12,20 +12,18 @@ using namespace std;
 //         i++;
 //     }
 // }
-    bool pali(string &s,int start,int end)//*RECURSSIVE SOLUTION
-    {
-        if(start>=end)
+bool pali(string& s, int start, int end) //*RECURSSIVE SOLUTION
+{
+    if (start >= end)
         return true;
 
-        return(s[start]==s[end]) && pali(s,start+1,end-1);
+    return (s[start] == s[end]) && pali(s, start + 1, end - 1);
+}
 
-    }
-
-int main()
-{
+int main() {
     string s;
     cin >> s;
-    int n=s.length();
-    cout << pali(s,0,n-1);
+    int n = s.length();
+    cout << pali(s, 0, n - 1);
     return 0;
 }

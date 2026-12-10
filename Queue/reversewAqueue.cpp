@@ -16,28 +16,24 @@ using namespace std;
 //     }
 // }
 //^Recurssive approach
-void Reverse(queue<int> & q)
-{
-    if(q.empty()==true)
-    {
-        return; 
+void Reverse(queue<int>& q) {
+    if (q.empty() == true) {
+        return;
     }
-    int x=q.front();
+    int x = q.front();
     q.pop();
     Reverse(q);
     q.push(x);
 }
-int main()
-{
+int main() {
     queue<int> q;
     q.push(10);
     q.push(5);
     q.push(15);
     q.push(20);
     Reverse(q);
-    while (q.empty() == false)
-    {
-        cout << q.front()<<" ";
+    while (q.empty() == false) {
+        cout << q.front() << " ";
         q.pop();
     }
 

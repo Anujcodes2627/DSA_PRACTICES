@@ -1,24 +1,15 @@
 #include <bits/stdc++.h>
 using namespace std;
-void addEdge(vector<int> arr[], int u, int v)
-{
-    arr[u].push_back(v);
-}
+void addEdge(vector<int> arr[], int u, int v) { arr[u].push_back(v); }
 
-
-//!DFS BASED SOLTUION SIMILAR TO DFS TRAVERSAL JUST NEW CHANGES ARE RECst[]
-bool DFSRec(vector<int> arr[], int s, vector<bool> &visited, vector<bool> &recSt)
-{
+//! DFS BASED SOLTUION SIMILAR TO DFS TRAVERSAL JUST NEW CHANGES ARE RECst[]
+bool DFSRec(vector<int> arr[], int s, vector<bool>& visited, vector<bool>& recSt) {
     visited[s] = 1;
     recSt[s] = 1;
-    for (auto u : arr[s])
-    {
-        if (visited[u] == false && DFSRec(arr, u, visited, recSt) == true)
-        {
+    for (auto u : arr[s]) {
+        if (visited[u] == false && DFSRec(arr, u, visited, recSt) == true) {
             return true;
-        }
-        else if (recSt[u] == true)
-        {
+        } else if (recSt[u] == true) {
             return true;
         }
     }
@@ -26,24 +17,20 @@ bool DFSRec(vector<int> arr[], int s, vector<bool> &visited, vector<bool> &recSt
     return false;
 }
 
-bool CycleDetection(vector<int> arr[], int V)
-{
+bool CycleDetection(vector<int> arr[], int V) {
 
     vector<bool> visited(V, false);
     vector<bool> recSt(V, false);
 
-    for (int i = 0; i < V; i++)
-    {
-        if (DFSRec(arr, i, visited, recSt) == true)
-        {
+    for (int i = 0; i < V; i++) {
+        if (DFSRec(arr, i, visited, recSt) == true) {
             return true;
         }
     }
     return false;
 }
 
-int main()
-{
+int main() {
     int V = 6;
     vector<int> arr[V];
     addEdge(arr, 0, 1);

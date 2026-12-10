@@ -22,29 +22,21 @@ using namespace std;
 #include <iostream>
 using namespace std;
 
-void Intersection(int a[], int b[], int n1, int n2)
-{
+void Intersection(int a[], int b[], int n1, int n2) {
     int i = 0, j = 0;
 
-    while (i < n1 && j < n2)
-    {
-        if (i > 0 && a[i] == a[i - 1])
-        {
+    while (i < n1 && j < n2) {
+        if (i > 0 && a[i] == a[i - 1]) {
             i++;
             continue;
         }
 
-        if (a[i] == b[j])
-        {
+        if (a[i] == b[j]) {
             cout << a[i] << " ";
             i++, j++;
-        }
-        else if (a[i] > b[j])
-        {
+        } else if (a[i] > b[j]) {
             j++;
-        }
-        else
-        {
+        } else {
             i++;
         }
     }
@@ -75,8 +67,7 @@ void Intersection(int a[], int b[], int n1, int n2)
 
 // }
 
-int main()
-{
+int main() {
     int a[] = {1, 1, 2, 7, 8};
     int b[] = {1, 2, 3, 4, 7};
 

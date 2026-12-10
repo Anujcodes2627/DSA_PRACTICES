@@ -1,2 +1,2 @@
-   // head = Segregate(head);
-    // Traversal(head);
+// head = Segregate(head);
+// Traversal(head);

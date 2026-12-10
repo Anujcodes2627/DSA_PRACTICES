@@ -1,8 +1,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-int main()
-{
+int main() {
     int m = 2, n = 3;
     //*Simple Method
     // int arr[m][n];

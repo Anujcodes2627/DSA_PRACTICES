@@ -1,34 +1,28 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
-struct Node
-{
+struct Node {
     int data;
-    Node *next;
-    Node()
-    {
-        data=0;
-        next=nullptr;
+    Node* next;
+    Node() {
+        data = 0;
+        next = nullptr;
     }
 
-    Node(int x)
-    {
+    Node(int x) {
         data = x;
         next = nullptr;
     }
 };
-void Traversal(Node *head)
-{
-    if (head == nullptr)
-    {
-        cout << "LL is Empty"<<endl;
+void Traversal(Node* head) {
+    if (head == nullptr) {
+        cout << "LL is Empty" << endl;
 
         return;
     }
 
-    Node *temp = head;
+    Node* temp = head;
 
-    while (temp != nullptr)
-    {
+    while (temp != nullptr) {
         cout << temp->data << "-->";
         temp = temp->next;
     }

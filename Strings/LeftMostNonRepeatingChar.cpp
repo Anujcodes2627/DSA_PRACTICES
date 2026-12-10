@@ -1,4 +1,4 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
 //! NAIVE APPROACH T.C=O(N^2) A.S=O(1)
 // int LeftMostNonRepaeting(string s)
@@ -13,7 +13,7 @@ using namespace std;
 //             if (s[i] == s[j])
 //             {
 //                 flag=true;
-                
+
 //             }
 //         }
 //         if(flag==false)
@@ -46,34 +46,26 @@ using namespace std;
 // }
 //! EFFICIENT APPROACH-1 T.C=0(N+char) A.S=o(CHAR)
 const int CHAR = 256;
-int LeftMostNonRepaeting(string s)
-{
+int LeftMostNonRepaeting(string s) {
     int n = s.length();
     int FirstIndex[CHAR];
-    fill(FirstIndex, FirstIndex + CHAR, -1); //& fill() function-->  USED TO INITIALIZE THE VALUES IN ARRAY
-    int res=INT_MAX;
-    for(int i=0;i<s.length();i++)
-    {
-        if(FirstIndex[s[i]]==-1)
-        {
-            FirstIndex[s[i]]=i;
+    fill(FirstIndex, FirstIndex + CHAR,
+         -1); //& fill() function-->  USED TO INITIALIZE THE VALUES IN ARRAY
+    int res = INT_MAX;
+    for (int i = 0; i < s.length(); i++) {
+        if (FirstIndex[s[i]] == -1) {
+            FirstIndex[s[i]] = i;
+        } else {
+            FirstIndex[s[i]] = -2;
         }
-        else{
-            FirstIndex[s[i]]=-2;
-           
-        }
-        
     }
 
-    for(int i=0;i<CHAR;i++)
-    {
-        if(FirstIndex[i]>=0)
-        {
-            res=min(res,FirstIndex[i]);
+    for (int i = 0; i < CHAR; i++) {
+        if (FirstIndex[i] >= 0) {
+            res = min(res, FirstIndex[i]);
         }
-
     }
-    return (res==INT_MAX)?-1:res;
+    return (res == INT_MAX) ? -1 : res;
 }
 //! EFFICIENT APPROACH-2 T.C=O(N) A.S=O(CHAR)
 // const int CHAR = 256;
@@ -97,8 +89,7 @@ int LeftMostNonRepaeting(string s)
 //     return (res==INT_MAX)?-1:res;
 
 // }
-int main()
-{
+int main() {
     string s = "aBfvdvbfbBx";
     cout << LeftMostNonRepaeting(s);
     return 0;

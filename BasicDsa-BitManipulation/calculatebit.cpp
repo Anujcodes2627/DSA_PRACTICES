@@ -4,11 +4,9 @@ using namespace std;
 //
 
 // brial kernings algo
-int countbit(int n)
-{
+int countbit(int n) {
     int r = 0;
-    while (n > 0)
-    {
+    while (n > 0) {
 
         n = (n & (n - 1));
         r++;
@@ -16,8 +14,7 @@ int countbit(int n)
     return r;
 }
 
-int main()
-{
+int main() {
     int i;
     cin >> i;
     cout << countbit(i);

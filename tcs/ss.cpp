@@ -15,16 +15,13 @@ int countCells(Line line, pair<int, int> star, bool split) {
     if (line.x1 == line.x2) {
         if (split) {
             return min(abs(star.second - line.y1), abs(star.second - line.y2)) + 1;
-        } 
-        else {
+        } else {
             return abs(line.y1 - line.y2) + 1;
         }
-    } 
-    else {
+    } else {
         if (split) {
             return min(abs(star.first - line.x1), abs(star.first - line.x2)) + 1;
-        } 
-        else {
+        } else {
             return abs(line.x1 - line.x2) + 1;
         }
     }
@@ -52,7 +49,8 @@ int main() {
     vector<Line> lines(N);
     for (int i = 0; i < N; ++i) {
         cin >> lines[i].x1 >> lines[i].y1 >> lines[i].x2 >> lines[i].y2;
-        if (lines[i].x1 > lines[i].x2 || (lines[i].x1 == lines[i].x2 && lines[i].y1 > lines[i].y2)) {
+        if (lines[i].x1 > lines[i].x2 ||
+            (lines[i].x1 == lines[i].x2 && lines[i].y1 > lines[i].y2)) {
             swap(lines[i].x1, lines[i].x2);
             swap(lines[i].y1, lines[i].y2);
         }
@@ -77,10 +75,9 @@ int main() {
             for (auto& line : star.second) {
                 intensities.push_back(countCells(line, star.first, true));
             }
-            ck+= *min_element(intensities.begin(), intensities.end());
+            ck += *min_element(intensities.begin(), intensities.end());
         }
     }
-    cout << ck<< endl;
+    cout << ck << endl;
     return 0;
 }
-

@@ -6,7 +6,7 @@ using namespace std;
 
 string processString(string& s) {
     int n = s.length();
-    
+
     vector<int> prev_same(n, -1), next_same(n, -1);
     unordered_map<char, int> last_seen;
 
@@ -33,7 +33,8 @@ string processString(string& s) {
         changed = false;
 
         for (int i = 0; i < n; ++i) {
-            if (removed[i]) continue;
+            if (removed[i])
+                continue;
 
             int prev = prev_same[i];
             int next = next_same[i];
@@ -46,8 +47,10 @@ string processString(string& s) {
 
                 // Update links:
                 // previous of prev and next of next must point to each other now
-                if (prev_same[prev] != -1) next_same[prev_same[prev]] = next_same[next];
-                if (next_same[next] != -1) prev_same[next_same[next]] = prev_same[prev];
+                if (prev_same[prev] != -1)
+                    next_same[prev_same[prev]] = next_same[next];
+                if (next_same[next] != -1)
+                    prev_same[next_same[next]] = prev_same[prev];
                 break; // After modification, restart
             }
         }

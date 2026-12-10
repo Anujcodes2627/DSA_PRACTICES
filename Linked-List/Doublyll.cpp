@@ -1,18 +1,15 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-struct Node
-{
+struct Node {
     int data;
-    Node *prev;
-    Node *next;
-    Node(int x)
-    {
+    Node* prev;
+    Node* next;
+    Node(int x) {
         data = x;
         prev = next = nullptr;
     }
-    Node()
-    {
+    Node() {
         data = 0;
         prev = next = nullptr;
     }
@@ -33,7 +30,7 @@ struct Node
 //         cout<<ptr->data<<"->";
 //         ptp=ptr;
 //         ptr=ptr->next;
-        
+
 //     }
 //     cout<<endl;
 //     while(ptp!=nullptr)
@@ -42,7 +39,6 @@ struct Node
 //         ptp=ptp->prev;
 
 //     }
-
 
 //     return 0;
 // }

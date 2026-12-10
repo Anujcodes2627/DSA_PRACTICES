@@ -25,39 +25,32 @@ using namespace std;
 //     return ans;
 
 // }
-int LongestSpan(vector<int> arr1, vector<int> arr2)
-{
+int LongestSpan(vector<int> arr1, vector<int> arr2) {
 
     vector<int> temp(arr1.size());
-    for (int i = 0; i < arr1.size(); i++)
-    {
+    for (int i = 0; i < arr1.size(); i++) {
         temp[i] = arr1[i] - arr2[i];
     }
 
     unordered_map<int, int> mp;
     int ans = 0, presum = 0;
-    for (int i = 0; i < arr1.size(); i++)
-    {
+    for (int i = 0; i < arr1.size(); i++) {
         presum += temp[i];
 
-        if (presum == 0)
-        {
+        if (presum == 0) {
             ans = i + 1;
         }
 
-        if (mp.find(presum) == mp.end())
-        {
+        if (mp.find(presum) == mp.end()) {
             mp.insert({presum, i});
         }
-        if (mp.find(presum) != mp.end())
-        {
+        if (mp.find(presum) != mp.end()) {
             ans = max(ans, i - mp[presum]);
         }
     }
     return ans;
 }
-int main()
-{
+int main() {
     vector<int> arr1 = {1, 1, 1};
     vector<int> arr2 = {1, 1, 1};
     cout << LongestSpan(arr1, arr2);

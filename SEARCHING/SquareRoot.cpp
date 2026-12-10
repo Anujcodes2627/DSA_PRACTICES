@@ -12,33 +12,28 @@ using namespace std;
 
 // }
 //! BINARY SEARCH BASED APPROACH
-int SquareRoot(int x)
-{
+int SquareRoot(int x) {
     int l = 1, h = x, ans = -1;
 
-    while (l <= h)
-    {
+    while (l <= h) {
         int mid = (l + h) / 2;
         int mysq = mid * mid;
 
         if (mysq == x)
             return mid;
 
-        else if (mysq > x)
-        {
+        else if (mysq > x) {
             h = mid - 1;
         }
 
-        else
-        {
+        else {
             l = mid + 1;
             ans = mid;
         }
     }
     return ans;
 }
-int main()
-{
+int main() {
     int x;
     cin >> x;
     cout << SquareRoot(x);

@@ -17,30 +17,25 @@ using namespace std;
 //     LevelOrderTraversal(next);
 
 // }
-void LevelOrderTraversal(Node *root)
-{
-    if(root==nullptr)return;
-    queue<Node *> q;
+void LevelOrderTraversal(Node* root) {
+    if (root == nullptr)
+        return;
+    queue<Node*> q;
     q.push(root);
-    while (!q.empty())
-    {
-        Node *temp = q.front();
+    while (!q.empty()) {
+        Node* temp = q.front();
         cout << temp->key << " ";
         q.pop();
-        if (temp->left)
-        {
+        if (temp->left) {
             q.push(temp->left);
         }
-        if (temp->right)
-        {
+        if (temp->right) {
             q.push(temp->right);
         }
     }
-
 }
-int main()
-{
-    Node *root = new Node(10);
+int main() {
+    Node* root = new Node(10);
     root->left = new Node(20);
     root->right = new Node(30);
     root->right->right = new Node(60);

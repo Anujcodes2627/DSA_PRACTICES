@@ -3,19 +3,16 @@
 using namespace std;
 //*SIMPLE PASS AS POINTER
 //~WHEN WE PASS POINTER AS ARGUMENT IT CREATES A COPY OF MAIN POINTER AND DO NOT EDIT IT
-void Traversal(Node *head)
-{
-    if (head == nullptr)
-    {
+void Traversal(Node* head) {
+    if (head == nullptr) {
         cout << "LL is Empty";
 
         return;
     }
 
-    Node *temp = head;
+    Node* temp = head;
 
-    while (temp != nullptr)
-    {
+    while (temp != nullptr) {
         cout << temp->data << "-->";
         temp = temp->next;
     }
@@ -47,21 +44,19 @@ void Traversal(Node *head)
 // }
 //*Recurrsive Traversal
 
-void RecursiveTraversal(Node *head)
-{
+void RecursiveTraversal(Node* head) {
     if (head == nullptr) //! Base case
     {
         cout << "Null";
-        return ;
+        return;
     }
 
     cout << head->data << "-->";
     RecursiveTraversal(head->next);
 }
-int main()
-{
-    Node *head = new Node(10);
-    head->next =  new Node(20);
+int main() {
+    Node* head = new Node(10);
+    head->next = new Node(20);
     head->next->next = new Node(30);
     head->next->next->next = new Node(40);
     RecursiveTraversal(head);
